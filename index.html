@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rele · radio, chats and calls that stay inside the country</title>
-<meta name="description" content="When the link to the outside world is cut, Rele carries live radio, messages and calls from phone to phone over the network inside the country, with no company server in the middle.">
+<title>Rele · radio, chats, calls and leaks that stay inside the country</title>
+<meta name="description" content="When the link to the outside world is cut, Rele carries live radio, messages, calls and signed documents from phone to phone over the network inside the country, with no company server in the middle.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
 <!-- ─── hero ─────────────────────────────────────────────────────────── -->
 <section class="hero"><div class="in">
   <div>
-    <p class="kicker">Radio · chats · calls</p>
+    <p class="kicker">Radio · chats · calls · leaks</p>
     <h1>When the world goes quiet, <em>keep talking</em> to each other.</h1>
     <p class="lede">When the link to the outside world is cut, the network inside the country often keeps running. Rele uses it: live radio, messages and calls pass from phone to phone, with no company server in the middle.</p>
     <div class="cta">
@@ -149,6 +149,7 @@
     <div class="card"><h3>Chats and groups</h3><p>One-to-one and group messages, encrypted end to end. Messages wait on your phone and go when your contact is back.</p></div>
     <div class="card"><h3>Voice calls</h3><p>Calls between two people or a small group. A hidden call goes through a helper so your contact never sees your address.</p></div>
     <div class="card"><h3>Photos, voice notes, files</h3><p>Sent between phones, with location data removed from photos before they leave yours.</p></div>
+    <div class="card"><h3>Leaks</h3><p>A public directory for leaving a document behind: drop text and one rebuilt photo, PDF or text file under an anonymous <b>Source</b>, and readers mirror it.</p></div>
     <div class="card"><h3>A locked, wipeable store</h3><p>Everything is kept encrypted on the phone. Holding one button wipes it all, and the app can hide behind a plain icon.</p></div>
     <div class="card"><h3>Updates from friends</h3><p>New versions spread from contact to contact, checked against our signature, so you never need an app store.</p></div>
     <div class="card"><h3>Give it to someone</h3><p>Your phone can hand the app to a friend's phone over its own Wi-Fi hotspot, with no internet at all.</p></div>
@@ -197,6 +198,7 @@
     <tbody>
       <tr><th scope="row">Works when the international link is cut</th><td class="us"><span class="y">Yes, across the country</span></td><td><span class="no">No, servers abroad</span></td><td><span class="no">No, exits abroad</span></td><td><span class="pt">Nearby only</span></td></tr>
       <tr><th scope="row">Live radio to thousands</th><td class="us"><span class="y">Yes</span></td><td><span class="pt">Through their servers</span></td><td><span class="no">No</span></td><td><span class="no">No</span></td></tr>
+      <tr><th scope="row">A public place to leave a document</th><td class="us"><span class="y">Yes, mirrored by readers</span></td><td><span class="pt">Channels, on their servers</span></td><td><span class="no">No</span></td><td><span class="pt">Nearby only</span></td></tr>
       <tr><th scope="row">No company server between you</th><td class="us"><span class="y">Yes</span></td><td><span class="no">Server in the middle</span></td><td><span class="no">Provider in the middle</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th scope="row">Traffic disguised from the network</th><td class="us"><span class="y">Every packet sealed</span></td><td><span class="no">No</span></td><td><span class="pt">Some, with bridges</span></td><td><span class="pt">Partly</span></td></tr>
       <tr><th scope="row">Broadcaster hidden from listeners</th><td class="us"><span class="y">Yes</span></td><td><span class="pt">Channel owners, yes</span></td><td>–</td><td>–</td></tr>
@@ -216,12 +218,15 @@
     <div class="card hcol good"><h3>Rele protects</h3><ul>
       <li><p><b>What you say.</b><span>Messages, calls and files are encrypted end to end; helpers pass them on without being able to read them.</span></p></li>
       <li><p><b>Who is broadcasting.</b><span>A hidden broadcast reaches listeners through helpers, so no listener learns the broadcaster's address.</span></p></li>
+      <li><p><b>When a drop was sent.</b><span>A Leaks drop goes to one helper, which batches and shuffles drops before other mirrors see them. Readers get a group, not your phone sending.</span></p></li>
       <li><p><b>What your traffic looks like.</b><span>Every packet is sealed, so it does not match any known app, and strangers who probe a helper get silence.</span></p></li>
       <li><p><b>What is on your phone.</b><span>An encrypted store with a lock you choose, a seal, and a wipe that takes everything.</span></p></li>
     </ul></div>
     <div class="card hcol limits"><h3>Rele cannot hide</h3><ul>
       <li><p><b>That you use Rele.</b><span>Your network can see your phone exchanging traffic with other Rele phones and helpers. Taking part is not deniable.</span></p></li>
       <li><p><b>Your address from the helper you use.</b><span>A helper sees your IP address. A broadcaster's first helper also knows which station it carries.</span></p></li>
+      <li><p><b>Your address from a Leaks helper.</b><span>The helper you publish a drop through sees your address, your Source and the exact time. It is the one party batching cannot hide you from — use helpers run by people you trust.</span></p></li>
+      <li><p><b>A drop somebody already kept.</b><span>You can withdraw your own drop, and mirrors take it out as they sync. A copy a reader already kept stays kept.</span></p></li>
       <li><p><b>Your address from people you call directly.</b><span>A direct call or direct chat connects two phones; a hidden call avoids this.</span></p></li>
       <li><p><b>Mistakes we have not found yet.</b><span>Rele has not yet had an independent security audit. One is planned before a wide launch.</span></p></li>
     </ul></div>
@@ -234,16 +239,16 @@
   <h2>Get Rele before you need it.</h2>
   <p class="lede">Install it now, while the internet is open, and give it to the people you would want to reach in a shutdown. After that, updates come from your contacts.</p>
   <div class="dl">
-    <div class="card dlcard main"><span class="ver">0.35.0 · 9 December 2026</span><h3>Android</h3><p class="meta">Android 8 or newer · most phones from 2017 on</p>
-<a class="btn primary" href="dl/rele-0.35.0-android-arm64.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the APK · 49.7 MB</a><div class="sum"><span>SHA-256 6d327ef1ecff2a3fd8f4ccf09e91e746cf3219f670b3d488b5ca514a38600f09</span><button class="copy" type="button" data-copy="6d327ef1ecff2a3fd8f4ccf09e91e746cf3219f670b3d488b5ca514a38600f09" hidden>Copy</button></div>
+    <div class="card dlcard main"><span class="ver">0.35.20 · 11 December 2026</span><h3>Android</h3><p class="meta">Android 8 or newer · most phones from 2017 on</p>
+<a class="btn primary" href="dl/rele-0.35.20-android-arm64.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the APK · 50.2 MB</a><div class="sum"><span>SHA-256 a4a39443d7682af51f16a6bc61ee320829dc475a45e2cc67e6d0123b27f8f734</span><button class="copy" type="button" data-copy="a4a39443d7682af51f16a6bc61ee320829dc475a45e2cc67e6d0123b27f8f734" hidden>Copy</button></div>
 <p class="meta">Older or cheaper phone? If the first one says "App not installed", use this one:</p>
-<a class="btn ghost small" href="dl/rele-0.35.0-android-armv7.apk" download>APK for older phones (32-bit)</a><p class="meta">47.3 MB</p><div class="sum"><span>SHA-256 fd6e564937eda1f876cd5225ed263db5e1c2fe9b36157ca116b24d5974b42d81</span><button class="copy" type="button" data-copy="fd6e564937eda1f876cd5225ed263db5e1c2fe9b36157ca116b24d5974b42d81" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-0.35.20-android-armv7.apk" download>APK for older phones (32-bit)</a><p class="meta">47.8 MB</p><div class="sum"><span>SHA-256 edc7118285b2c8bca55757da622526eb2376a8ffa7fd40d88e2360aac732cdb2</span><button class="copy" type="button" data-copy="edc7118285b2c8bca55757da622526eb2376a8ffa7fd40d88e2360aac732cdb2" hidden>Copy</button></div>
     </div>
-    <div class="card dlcard"><span class="ver">0.35.0</span><h3>Desktop</h3><p class="meta">Listen, broadcast and chat from a computer</p>
-<a class="btn ghost small" href="dl/rele-0.35.0-macos-apple.zip" download>macOS, Apple chip</a><p class="meta">35.3 MB</p><div class="sum"><span>SHA-256 c91537748a386bfc4904aa8c9ef662e59c897200c8bbf8fe9f889962324d8e16</span><button class="copy" type="button" data-copy="c91537748a386bfc4904aa8c9ef662e59c897200c8bbf8fe9f889962324d8e16" hidden>Copy</button></div>
-<a class="btn ghost small" href="dl/rele-0.35.0-macos-intel.zip" download>macOS, Intel</a><p class="meta">38.9 MB</p><div class="sum"><span>SHA-256 0c8a5023820d924eee02081be508cc14fd35fc39eb4ac6b728e60cb7c96359bd</span><button class="copy" type="button" data-copy="0c8a5023820d924eee02081be508cc14fd35fc39eb4ac6b728e60cb7c96359bd" hidden>Copy</button></div>
-<a class="btn ghost small" href="dl/rele-0.35.0-linux-x86_64.tar.gz" download>Linux, 64-bit</a><p class="meta">34.2 MB</p><div class="sum"><span>SHA-256 4d7e06c8f4e89d81a527feb5c9a66ad0d1d6b6d549d4ec6b92f62c8151a1f737</span><button class="copy" type="button" data-copy="4d7e06c8f4e89d81a527feb5c9a66ad0d1d6b6d549d4ec6b92f62c8151a1f737" hidden>Copy</button></div>
-<a class="btn ghost small" href="dl/rele-0.35.0-windows-x86_64.zip" download>Windows, 64-bit</a><p class="meta">33.9 MB</p><div class="sum"><span>SHA-256 cc44d63c7388523b9b8d7408107c3f1274dd2876f60cf83b794deb4790590113</span><button class="copy" type="button" data-copy="cc44d63c7388523b9b8d7408107c3f1274dd2876f60cf83b794deb4790590113" hidden>Copy</button></div>
+    <div class="card dlcard"><span class="ver">0.35.20</span><h3>Desktop</h3><p class="meta">Listen, broadcast and chat from a computer</p>
+<a class="btn ghost small" href="dl/rele-0.35.20-macos-apple.zip" download>macOS, Apple chip</a><p class="meta">35.6 MB</p><div class="sum"><span>SHA-256 aefd8dbf690cfbf1e9aeba4a440840638ae3ecebd6efab2108c7eeb81df43573</span><button class="copy" type="button" data-copy="aefd8dbf690cfbf1e9aeba4a440840638ae3ecebd6efab2108c7eeb81df43573" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-0.35.20-macos-intel.zip" download>macOS, Intel</a><p class="meta">39.2 MB</p><div class="sum"><span>SHA-256 81d1b88a020270710330270f7f96dda18b9f2f46486fcbb5a3bf068106c70935</span><button class="copy" type="button" data-copy="81d1b88a020270710330270f7f96dda18b9f2f46486fcbb5a3bf068106c70935" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-0.35.20-linux-x86_64.tar.gz" download>Linux, 64-bit</a><p class="meta">34.6 MB</p><div class="sum"><span>SHA-256 08b0e29ae95cfcc3226642d63f7109e750696ca2c51ac467979b1bbbb44c660a</span><button class="copy" type="button" data-copy="08b0e29ae95cfcc3226642d63f7109e750696ca2c51ac467979b1bbbb44c660a" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-0.35.20-windows-x86_64.zip" download>Windows, 64-bit</a><p class="meta">34.2 MB</p><div class="sum"><span>SHA-256 4b3c66836482b8c7afe383a16358fe44e85725b44a1dc1fb03866c4ad6c466b7</span><button class="copy" type="button" data-copy="4b3c66836482b8c7afe383a16358fe44e85725b44a1dc1fb03866c4ad6c466b7" hidden>Copy</button></div>
     </div>
     <div class="card dlcard dim"><span class="ver">Not yet</span><h3>iPhone</h3><p class="meta">The iPhone app is written and runs on Apple's simulator. It is not ready to install yet.</p></div>
   </div>
@@ -266,6 +271,7 @@
       <li><a href="#g-listen"><b>Listening to a station</b><span>Codes, saved stations, the board.</span></a></li>
       <li><a href="#g-broadcast"><b>Broadcasting safely</b><span>Hidden or direct, helpers, what each one shows.</span></a></li>
       <li><a href="#g-chats"><b>Chats and calls</b><span>Contacts in person, safety words, hidden calls.</span></a></li>
+      <li><a href="#g-leaks"><b>Leaks</b><span>Drops, directories and what the first helper sees.</span></a></li>
       <li><a href="#g-helpers"><b>Helpers</b><span>What they are, adding your own, running one.</span></a></li>
       <li><a href="#g-locks"><b>Locks, seal and wipe</b><span>Choosing a lock, the emergency wipe, hiding the app.</span></a></li>
       <li><a href="#g-updates"><b>Updates without a store</b><span>How versions spread, and how they are checked.</span></a></li>
@@ -314,6 +320,20 @@
           <li><b>Hidden calls</b> always go through a helper. <b>Keep my address from…</b> makes every call and chat with that person hidden.</li>
         </ul>
         <p class="tip">A group call connects everyone directly, so every participant sees every other participant's address.</p>
+      </div></article>
+
+      <article class="guide" id="g-leaks"><header><span>Guides</span><span>›</span><b>Leaks</b><a href="#guides" aria-label="Close the guide">✕</a></header><div class="body">
+        <h3>Leaks</h3>
+        <p>A <b>directory</b> is a public, signed feed on a helper. Anyone can read one, and anyone can leave a <b>drop</b> in it: a title, some text, and at most one photo, PDF or text file. No station has to be on air.</p>
+        <ul>
+          <li><b>Before you read or post</b>, the first screen says plainly what Leaks does not hide. Read it: the first helper sees your address, your Source and the time.</li>
+          <li><b>Your Source</b> is one anonymous name for everything you publish, in every directory. A reader can tell two of your drops are one hand's work — write accordingly.</li>
+          <li><b>Drops stay.</b> Hiding or removing one only affects your phone. You can withdraw or edit your own drop, and mirrors take a withdrawal out as they sync — but a copy someone already kept stays kept.</li>
+          <li><b>Files are rebuilt</b> before they go: metadata and the original file name are gone, and so is the original artefact.</li>
+          <li><b>There are no replies</b>, and no reader can prove it holds every drop. One drop an hour, twenty a day, per directory.</li>
+        </ul>
+        <p>Open the <b>Leaks</b> tab, join a directory from your helpers, and your phone mirrors its text and thumbnails. An original file arrives only when you ask for it.</p>
+        <p class="tip"><i>Settings → Leaks</i> sets how much space mirroring may take on your phone.</p>
       </div></article>
 
       <article class="guide" id="g-helpers"><header><span>Guides</span><span>›</span><b>Helpers</b><a href="#guides" aria-label="Close the guide">✕</a></header><div class="body">
@@ -376,6 +396,7 @@
     <details><summary>Is the code public?</summary><p>Not yet. Publishing it now would make it easier to block before it reaches people. The independent auditors will get all of it.</p></details>
     <details><summary>Why no iPhone version yet?</summary><p>The iPhone app is written and runs on Apple's simulator; it is not ready to install. It will be listed here as soon as it is.</p></details>
     <details><summary>How do I update without an app store?</summary><p>Your contacts' phones pass new versions to yours. Each one is checked against Rele's signature, and Android asks you before installing. See <a href="#g-updates">Updates without a store</a>.</p></details>
+    <details><summary>What are Leaks?</summary><p>Public directories on helpers where anyone can leave a signed drop — text and one rebuilt file — under an anonymous Source, and every reader mirrors it. The first helper sees your address, a drop others have already kept cannot be recalled, and there are no replies. See <a href="#g-leaks">the Leaks guide</a>.</p></details>
     <details><summary>What if my phone is taken?</summary><p>Everything Rele keeps is encrypted under the lock you chose. Holding the Wipe row in Privacy for three seconds takes it all, station key included.</p></details>
     <details><summary>Is it audited?</summary><p>Not yet. An independent audit is a condition for a wide launch, and its results will be published here.</p></details>
   </div>
@@ -390,8 +411,8 @@
 <p>Monero keeps donors private. Donations pay for helpers, testing and the security audit.</p><div class="xmr"><img src="monero.svg" alt="QR code of the Monero address"><div class="sum"><span>8BXdofXHeKd1XfWtYZPjWpN7UmyDpeM2u2MDsBXwpwK34g5DEKBTjPk5DDtu9N1HggEiYy5mUtgi6XU4HGKpNSVr4Z27KSz</span><button class="copy" type="button" data-copy="8BXdofXHeKd1XfWtYZPjWpN7UmyDpeM2u2MDsBXwpwK34g5DEKBTjPk5DDtu9N1HggEiYy5mUtgi6XU4HGKpNSVr4Z27KSz" hidden>Copy</button></div></div>
     </div>
     <div class="card"><h3>Run a helper</h3><p>A small Linux machine with a public address can carry hundreds of people. It is one program and a few minutes to set up.</p>
-<a class="btn ghost small" href="dl/rele-relay-0.35.0-linux-amd64.tar.gz" download>Download the helper kit</a><p class="meta">14.0 MB</p><div class="sum"><span>SHA-256 91151a122d951c3dfb6b1affe25298ee02220c2e10c82640b46f2d0143497f64</span><button class="copy" type="button" data-copy="91151a122d951c3dfb6b1affe25298ee02220c2e10c82640b46f2d0143497f64" hidden>Copy</button></div>
-<a class="btn ghost small" href="dl/rele-relay-0.35.0-linux-arm64.tar.gz" download>Helper kit for ARM boards</a><p class="meta">12.6 MB</p><div class="sum"><span>SHA-256 b7b360778fef32f5788ec96385777ef1a08edc23fa1d6a18dd2da7956a2515ba</span><button class="copy" type="button" data-copy="b7b360778fef32f5788ec96385777ef1a08edc23fa1d6a18dd2da7956a2515ba" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-relay-0.35.20-linux-amd64.tar.gz" download>Download the helper kit</a><p class="meta">14.0 MB</p><div class="sum"><span>SHA-256 4e12bded30750e3606632f654ed9a2349e9205c382f972952af26d9d221374e9</span><button class="copy" type="button" data-copy="4e12bded30750e3606632f654ed9a2349e9205c382f972952af26d9d221374e9" hidden>Copy</button></div>
+<a class="btn ghost small" href="dl/rele-relay-0.35.20-linux-arm64.tar.gz" download>Helper kit for ARM boards</a><p class="meta">12.7 MB</p><div class="sum"><span>SHA-256 b59aeff458d2be3b1e43c4e8d828b2f5738ed5271460a269ef79e0c2619f0b9c</span><button class="copy" type="button" data-copy="b59aeff458d2be3b1e43c4e8d828b2f5738ed5271460a269ef79e0c2619f0b9c" hidden>Copy</button></div>
     </div>
     <div class="card"><h3>Test it, use it, pass it on</h3><p>Try Rele on your phone and tell us what broke. Use it in normal times, so it is ready on the day you need it. Give the app to the people you would want to reach in a shutdown.</p></div>
   </div>
@@ -402,7 +423,7 @@
 <footer class="foot"><div class="in">
   <div><a class="brand" href="#top"><span class="plate sm"><svg viewBox="30 30 50 50" aria-hidden="true"><path d="M40.32 60.84A6.95 6.95 0 1 1 54.21 60.84A6.95 6.95 0 1 1 40.32 60.84Z" fill="#1B1A17"/><path d="M43.39 75.29A14.96 14.96 0 0 1 32.81 64.71" fill="none" stroke="#1B1A17" stroke-width="6.95" stroke-linecap="round"/><path d="M47.27 44.81A16.03 16.03 0 0 1 63.30 60.84" fill="none" stroke="#1B1A17" stroke-width="7.48" stroke-linecap="round"/><path d="M47.27 33.05A27.79 27.79 0 0 1 75.06 60.84" fill="none" stroke="#1B1A17" stroke-width="7.48" stroke-linecap="round"/></svg></span>Rele</a>
     <div class="pledge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><p>This page loads nothing from other sites, sets no cookies, and its server keeps no logs of who visits. The light/dark choice stays in your browser.</p></div></div>
-  <div><b>Release</b><br>0.35.0 · 9 December 2026<br>Signing key <span class="mono">d723623a…afe3f6</span><br><a href="SHA256SUMS">SHA256SUMS</a> · <a href="fonts/OFL-Nunito.txt">Font licences</a></div>
+  <div><b>Release</b><br>0.35.20 · 11 December 2026<br>Signing key <span class="mono">d723623a…afe3f6</span><br><a href="SHA256SUMS">SHA256SUMS</a> · <a href="fonts/OFL-Nunito.txt">Font licences</a></div>
   <div><b>Contact</b><br><a href="mailto:rele-project@protonmail.com">rele-project@protonmail.com</a><br><span class="fine">Write from an address that is not your everyday one.</span></div>
 </div></footer>
 
