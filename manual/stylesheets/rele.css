@@ -1,0 +1,88 @@
+/* Rele theme overrides for MkDocs Material. Offline: no external fonts or assets.
+   Palette taken from the app's "Rele" skin (Look.kt): ink on amber (light),
+   amber on ink (dark). */
+
+:root {
+  --md-primary-fg-color: #1b1a17;
+  --md-primary-bg-color: #f2b233;
+  --md-primary-fg-color--light: #2a2822;
+  --md-primary-fg-color--dark: #0f0e0c;
+  --md-accent-fg-color: #7a5a12;
+  --md-accent-fg-color--transparent: rgba(122, 90, 18, 0.1);
+  --md-default-bg-color: #fff8e8;
+  --md-default-fg-color: #1b1a17;
+  --md-default-fg-color--light: #4a4436;
+  --md-default-fg-color--lighter: #7a7360;
+  --md-code-bg-color: #fbebc8;
+  --md-code-fg-color: #1b1a17;
+  --md-typeset-a-color: #7a5a12;
+}
+
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #1b1a17;
+  --md-primary-bg-color: #f2b233;
+  --md-primary-fg-color--light: #2a2822;
+  --md-primary-fg-color--dark: #0f0e0c;
+  --md-accent-fg-color: #7a5a12;
+  --md-accent-fg-color--transparent: rgba(122, 90, 18, 0.1);
+  --md-default-bg-color: #fff8e8;
+  --md-default-fg-color: #1b1a17;
+  --md-default-fg-color--light: #4a4436;
+  --md-default-fg-color--lighter: #7a7360;
+  --md-code-bg-color: #fbebc8;
+  --md-code-fg-color: #1b1a17;
+  --md-typeset-a-color: #7a5a12;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #f2b233;
+  --md-primary-bg-color: #1b1a17;
+  --md-primary-fg-color--light: #f7c95a;
+  --md-primary-fg-color--dark: #d99a1f;
+  --md-accent-fg-color: #d9a441;
+  --md-accent-fg-color--transparent: rgba(217, 164, 65, 0.1);
+  --md-default-bg-color: #1b1a17;
+  --md-default-fg-color: #f7efd9;
+  --md-default-fg-color--light: #c9bfa6;
+  --md-default-fg-color--lighter: #8a8370;
+  --md-code-bg-color: #26241f;
+  --md-code-fg-color: #f7efd9;
+  --md-typeset-a-color: #d9a441;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md-primary-fg-color: #f2b233;
+    --md-primary-fg-color--light: #f7c95a;
+    --md-primary-fg-color--dark: #d99a1f;
+    --md-accent-fg-color: #d9a441;
+    --md-accent-fg-color--transparent: rgba(217, 164, 65, 0.1);
+    --md-default-bg-color: #1b1a17;
+    --md-default-fg-color: #f7efd9;
+    --md-default-fg-color--light: #c9bfa6;
+    --md-default-fg-color--lighter: #8a8370;
+    --md-code-bg-color: #26241f;
+    --md-code-fg-color: #f7efd9;
+    --md-typeset-a-color: #d9a441;
+  }
+}
+
+/* Fonts: keep offline; use a condensed sans stack reminiscent of the app. */
+.md-typeset {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.md-typeset code,
+.md-typeset pre {
+  font-family: "Menlo", "Consolas", monospace;
+}
+
+.md-header,
+.md-tabs {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.md-header {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color, #f2b233);
+}
