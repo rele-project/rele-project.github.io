@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/rele.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -617,6 +617,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../using/channel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station channels and catch-up shows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../using/leaks.html" class="md-nav__link">
         
   
@@ -1121,6 +1149,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#station-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#browse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1424,6 +1463,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#station-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#browse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1535,6 +1585,10 @@ music-only station needs only the second kind, but music playback needs Opus.</p
 <tr>
 <td><code>rele seed</code></td>
 <td>Show, add or sign the first peers a node dials.</td>
+</tr>
+<tr>
+<td><code>rele channel</code></td>
+<td>Post, withdraw, pull or serve a station's channel (a test tool).</td>
 </tr>
 <tr>
 <td><code>rele chat</code></td>
@@ -1670,6 +1724,14 @@ latency. <code>-sink null</code> discards audio; <code>-sink wav:out.wav</code> 
 <p><code>-chat-cmd</code> reads line commands: <code>add</code>, <code>accept</code>, <code>send</code>, <code>call</code>, <code>group …</code>,
 <code>file …</code>, <code>location …</code>, <code>event …</code>, <code>voice …</code>. <code>-chat-print</code> prints <code>CHAT</code>,
 <code>CALL</code> and <code>DIAL</code> lines.</p>
+<h3 id="station-channel">Station channel<a class="headerlink" href="#station-channel" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>channel<span class="w"> </span>post<span class="w">     </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key<span class="w"> </span>-text<span class="w"> </span><span class="s2">"Hello"</span>
+rele<span class="w"> </span>channel<span class="w"> </span>withdraw<span class="w"> </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key<span class="w"> </span>-post<span class="w"> </span>&lt;id&gt;
+rele<span class="w"> </span>channel<span class="w"> </span>pull<span class="w">     </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-station<span class="w"> </span>&lt;id&gt;<span class="w"> </span>-peer<span class="w"> </span>&lt;addr&gt;<span class="w"> </span>-out<span class="w"> </span>./out
+rele<span class="w"> </span>channel<span class="w"> </span>serve<span class="w">    </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key
+</code></pre></div>
+<p>This is a test tool. See <a href="../using/channel.html">Station channels and catch-up shows</a>
+for what the same feature does in the apps.</p>
 <h3 id="browse">Browse<a class="headerlink" href="#browse" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code>rele<span class="w"> </span>browse<span class="w"> </span>-look<span class="w"> </span>&lt;helper<span class="w"> </span>multiaddr&gt;
 </code></pre></div>
@@ -1810,10 +1872,10 @@ station, and <code>-direct</code> gives away the machine's address. Read the com
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

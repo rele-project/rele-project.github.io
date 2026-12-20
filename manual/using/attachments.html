@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/rele.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -494,6 +494,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#choosing-a-place-on-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a place on the map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits-and-speed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -690,6 +701,34 @@
     
   
     The station board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="channel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station channels and catch-up shows
   
 
     
@@ -1230,6 +1269,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#choosing-a-place-on-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing a place on the map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limits-and-speed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1284,7 +1334,8 @@
 
 <h1 id="photos-files-and-voice-notes">Photos, files and voice notes<a class="headerlink" href="#photos-files-and-voice-notes" title="Permanent link">&para;</a></h1>
 <p>A chat can carry a photograph, a video, a file, a voice note, a one-time
-location pin or an event. Everything is sealed like text.</p>
+location pin or place, an event, or an event with a place on a map.
+Everything is sealed like text.</p>
 <h2 id="sending">Sending<a class="headerlink" href="#sending" title="Permanent link">&para;</a></h2>
 <p>Tap the attach button in a chat.</p>
 <table>
@@ -1301,7 +1352,7 @@ location pin or an event. Everything is sealed like text.</p>
 </tr>
 <tr>
 <td>Video</td>
-<td>Checked before sending; clips the app cannot handle are refused with a reason.</td>
+<td>Checked before sending; clips the app cannot handle are refused with a reason. Labels that carry place, time and camera are removed; the picture and sound are not changed.</td>
 </tr>
 <tr>
 <td>File</td>
@@ -1309,20 +1360,44 @@ location pin or an event. Everything is sealed like text.</p>
 </tr>
 <tr>
 <td>Voice note</td>
-<td>Recorded through the call encoder; plays as a message.</td>
+<td>Recorded through the call encoder, up to 10 minutes; plays as a message.</td>
 </tr>
 <tr>
 <td>Location</td>
-<td>A single chosen point, not live location.</td>
+<td>A single chosen point, not live location. On Android and the desktop it opens a map under a pin fixed at the middle.</td>
 </tr>
 <tr>
 <td>Event</td>
-<td>A title and a time, shown as a card.</td>
+<td>A title and a time, shown as a card. It can also carry an optional place pin.</td>
 </tr>
 </tbody>
 </table>
 <p>A rich message's description is at most 512 bytes; the file itself is separate
 and can be much larger.</p>
+<h2 id="choosing-a-place-on-the-map">Choosing a place on the map<a class="headerlink" href="#choosing-a-place-on-the-map" title="Permanent link">&para;</a></h2>
+<p>On Android and the desktop, <strong>Location</strong> opens a map with the pin fixed at the
+middle. Move the map under the pin, or press <strong>Type coordinates</strong> and enter
+latitude and longitude. On Android, <strong>Where I am</strong> asks for a location fix and
+centres the map on it. Press <strong>Use this place</strong> to continue with that point.
+The desktop has no <strong>Where I am</strong>, because a computer has no location fix.</p>
+<ul>
+<li>The map pictures are tiles asked for one by one from OpenStreetMap's server.
+  They are held in memory only and dropped when the map closes.</li>
+<li><strong>OpenStreetMap's server sees the area you look at and your address.</strong> That
+  warning is under the map.</li>
+<li>The sent place carries a small picture of the map around the pin. Tap that
+  picture to open a map app; the map app gets the coordinates and may ask for a
+  map from its own server. Copying the coordinates tells nobody.</li>
+<li>The confirmation says the place goes once as plain coordinates and stays on
+  both phones. Whoever gets into either phone can read it.</li>
+</ul>
+<p>On iOS, a location is the current fix or a typed pair, with no map screen and
+no map picture.</p>
+<p>For an event, choose an optional place pin from the event form. On Android and
+the desktop it opens the same map, and <strong>Use this place</strong> puts the pin back in
+the form. <strong>The pin goes with the event, and everyone in the chat can see where
+you put it.</strong> On iOS a pin can be typed, without the map chooser.</p>
+<p>An older Rele build shows nothing for a place or for an event with a pin.</p>
 <h2 id="limits-and-speed">Limits and speed<a class="headerlink" href="#limits-and-speed" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1362,9 +1437,26 @@ the group — show on every group item that has not failed, before a tap as well
 if the sender goes away and comes back, and retries over the connection it has
 rather than dialling a new one. If the connection ends, it starts again from
 where it stopped.</p>
-<p>A photo is opened inside Rele from the app's own copy. Opening a file hands it
-to another app, which gets <strong>its own copy outside Rele</strong> — <strong>Forget all chats</strong>
-cannot delete that copy. Open only what you expected from the sender.</p>
+<p>A photo is opened inside Rele from the app's own copy. <strong>Save as</strong> copies the
+stored item to a place you pick. It suggests the sender's file name, made safe
+to save; a photo with no name gets <code>.jpg</code>, and a dangerous ending keeps its
+<code>.txt</code> suffix. The copy stays outside Rele, and <strong>Forget all chats</strong> cannot
+delete it. A file can also carry something harmful: save only what you
+expected from the sender.</p>
+<p>An audio file in <strong>MP3, FLAC, Ogg Vorbis or WAV</strong> plays inside its bubble, with
+play and pause, a clock and a progress bar. <strong>Open</strong> and <strong>Save as</strong> stay below
+it. AAC and Opus in Ogg are refused with a message; <strong>Open</strong> still offers the
+file. A playing station is muted while the file plays, and a voice message and
+an audio file do not play at the same time.</p>
+<p>A video shows one still picture from the clip and its length in the bubble,
+above <strong>Open</strong> and <strong>Save as</strong>.</p>
+<p>A voice message shows a progress bar and an elapsed/total clock while it plays
+or is paused, and a speed chip that cycles <strong>1x</strong>, <strong>1.5x</strong> and <strong>2x</strong>. Every
+play starts at <strong>1x</strong>. Speed raises the pitch too. Tap play to pause and resume
+in place.</p>
+<p>Opening a file hands it to another app, which gets <strong>its own copy outside
+Rele</strong> — <strong>Forget all chats</strong> cannot delete that copy. Open only what you
+expected from the sender.</p>
 <h2 id="what-a-pull-reveals">What a pull reveals<a class="headerlink" href="#what-a-pull-reveals" title="Permanent link">&para;</a></h2>
 <p>A file pull runs on the contact session. Through a helper, the helper sees the
 two addresses and the size of the flow. Direct, each phone sees the other's
@@ -1481,10 +1573,10 @@ for a short window; the names and contents themselves are sealed.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

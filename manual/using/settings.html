@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -31,10 +31,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/rele.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -619,6 +619,34 @@
   
   
     <li class="md-nav__item">
+      <a href="channel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station channels and catch-up shows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="leaks.html" class="md-nav__link">
         
   
@@ -799,6 +827,28 @@
     <span class="md-ellipsis">
       
         Give Rele to someone (Android)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#about-rele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About Rele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quit-rele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quit Rele
       
     </span>
   </a>
@@ -1384,6 +1434,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#about-rele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About Rele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quit-rele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quit Rele
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-a-setting-costs" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1423,9 +1495,11 @@ The first card is your <strong>profile</strong>; the rest are grouped:</p>
 <li><strong>Helpers and connecting</strong></li>
 <li><strong>Look</strong> · <strong>Privacy and security</strong></li>
 <li><strong>Give Rele to someone</strong> (Android only) · <strong>Activity log</strong> · <strong>About Rele</strong></li>
+<li><strong>Quit Rele</strong></li>
 </ol>
 <p>Each card shows a one-line summary of where it stands, so you can see the
-state without opening it.</p>
+state without opening it. A <strong>Replay introduction</strong> button at the foot of the
+index shows the introduction slides again.</p>
 <h2 id="profile">Profile<a class="headerlink" href="#profile" title="Permanent link">&para;</a></h2>
 <p><strong>Relaxed, Balanced or Careful.</strong> A profile sets many settings at once, and
 switching asks you to confirm what resets. See <a href="profiles.html">Profiles</a>.</p>
@@ -1451,7 +1525,8 @@ it is full. See <a href="leaks.html">Leaks</a>.</p>
 <ul>
 <li><strong>Nearby</strong>: find Rele devices on this Wi-Fi.</li>
 <li><strong>Your helpers</strong>: the relays you trust, each ticked for Listening, On air and
-  Chats and calls.</li>
+  Chats and calls. Once you have at least one helper, a share icon beside the
+  plus signs a list of them for someone else.</li>
 <li><strong>This phone / this computer</strong>: make it a helper.</li>
 <li><strong>Signed lists of helpers</strong>: add a signed list someone gave you.</li>
 <li><strong>Helpers to work alongside</strong>: relays used only while Help others listen is on.</li>
@@ -1480,14 +1555,22 @@ and <strong>Forget all</strong>, and <strong>Hide the app</strong> (disguise) wh
 here, along with the update card at the top of the index.</p>
 <h2 id="give-rele-to-someone-android">Give Rele to someone (Android)<a class="headerlink" href="#give-rele-to-someone-android" title="Permanent link">&para;</a></h2>
 <p>Shares the app over a local hotspot. See the guide in the app.</p>
+<h2 id="about-rele">About Rele<a class="headerlink" href="#about-rele" title="Permanent link">&para;</a></h2>
+<p>Shows the app name and tagline, the version, the release fingerprint, the
+contact address, the website, the licence line, and <strong>Support Rele</strong> at the
+bottom. <strong>Support Rele</strong> shows this app's Monero address with a <strong>Copy</strong>
+button; every gift goes to helpers' servers and testing on real phones. The
+page works with no network and with the store sealed.</p>
+<h2 id="quit-rele">Quit Rele<a class="headerlink" href="#quit-rele" title="Permanent link">&para;</a></h2>
+<p><strong>Stops the radio, chats and calls, then closes Rele.</strong> Press <strong>Close</strong>. On the
+desktop this closes the window, so a hidden show's post-roll is still waited
+out first.</p>
 <h2 id="what-a-setting-costs">What a setting costs<a class="headerlink" href="#what-a-setting-costs" title="Permanent link">&para;</a></h2>
 <p>Rele's rule, which the manual follows: every setting says what it costs and
 what other people can see, not just what it does. If a setting is off by
 default, it is because turning it on costs something — uplink, battery, or
 visibility. The "?" beside a setting is the reference; this manual is the
-longer version.
-" instructions"&gt;
-Settings tab chapter for the manual</p>
+longer version.</p>
 
 
 
@@ -1598,10 +1681,10 @@ Settings tab chapter for the manual</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
