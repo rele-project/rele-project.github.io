@@ -1,0 +1,1960 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How to listen, go on air, chat, call and help others on Rele.">
+      
+      
+      
+        <link rel="canonical" href="https://rele-project.github.io/manual/fr/reference/cli.html">
+      
+      
+        <link rel="prev" href="../helpers/headless-station.html">
+      
+      
+        <link rel="next" href="troubleshooting.html">
+      
+      
+        
+          <link rel="alternate" href="../../reference/cli.html" hreflang="en">
+        
+          <link rel="alternate" href="../../fa/reference/cli.html" hreflang="fa">
+        
+          <link rel="alternate" href="../../es/reference/cli.html" hreflang="es">
+        
+          <link rel="alternate" href="../../zh/reference/cli.html" hreflang="zh">
+        
+          <link rel="alternate" href="../../it/reference/cli.html" hreflang="it">
+        
+          <link rel="alternate" href="cli.html" hreflang="fr">
+        
+          <link rel="alternate" href="../../pt/reference/cli.html" hreflang="pt">
+        
+          <link rel="alternate" href="../../ar/reference/cli.html" hreflang="ar">
+        
+          <link rel="alternate" href="../../de/reference/cli.html" hreflang="de">
+        
+          <link rel="alternate" href="../../ja/reference/cli.html" hreflang="ja">
+        
+          <link rel="alternate" href="../../ru/reference/cli.html" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Ligne de commande - Rele</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rele.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ligne-de-commande" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../index.html" title="Rele" class="md-header__button md-logo" aria-label="Rele" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Rele
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ligne de commande
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Sélectionner la langue">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../reference/cli.html" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../fa/reference/cli.html" hreflang="fa" class="md-select__link">
+              فارسی
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../es/reference/cli.html" hreflang="es" class="md-select__link">
+              Español
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../zh/reference/cli.html" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../it/reference/cli.html" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="cli.html" hreflang="fr" class="md-select__link">
+              Français
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../pt/reference/cli.html" hreflang="pt" class="md-select__link">
+              Português
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ar/reference/cli.html" hreflang="ar" class="md-select__link">
+              العربية
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../de/reference/cli.html" hreflang="de" class="md-select__link">
+              Deutsch
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ja/reference/cli.html" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../ru/reference/cli.html" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/rele-project/rele-project.github.io" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rele-project/rele-project.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Rele" class="md-nav__button md-logo" aria-label="Rele" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Rele
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/rele-project/rele-project.github.io" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    rele-project/rele-project.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utiliser Rele
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utiliser Rele
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/install.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installer et mettre à jour
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/profiles.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Profils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/chats.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Discussions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/attachments.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photos, fichiers et notes vocales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/calls.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/radio.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Radio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/listening.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Écoute
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/on-air.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passer à l'antenne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/music.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Musique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/board.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Le tableau de la station
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/channel.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chaînes de la station et émissions à rattraper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/leaks.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paramètres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/privacy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Confidentialité et sécurité
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../using/moving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Passer à un nouveau téléphone
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assistants
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assistants
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helpers/helping-others.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aider les autres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helpers/own-helper.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Votre propre assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helpers/relay.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exécuter un relais et le maillage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../helpers/headless-station.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Une station musicale sans écran
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Référence
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Référence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ligne de commande
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="cli.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ligne de commande
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-seule-clé" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La seule clé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drapeaux-communs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drapeaux communs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#une-diffusion-cachée-via-votre-propre-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une diffusion cachée via votre propre assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-diffusion-cachée-via-les-assistants-intégrés" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une diffusion cachée via les assistants intégrés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#écouter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écouter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canal-de-la-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canal de la station
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magasin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magasin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#se-déplacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Se déplacer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="troubleshooting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dépannage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="how-it-works.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comment fonctionne Rele
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="status.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ce qui est prouvé
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commandes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commandes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#la-seule-clé" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La seule clé
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drapeaux-communs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drapeaux communs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exemples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#une-diffusion-cachée-via-votre-propre-assistant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une diffusion cachée via votre propre assistant
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-diffusion-cachée-via-les-assistants-intégrés" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une diffusion cachée via les assistants intégrés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#écouter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écouter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chat
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canal-de-la-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canal de la station
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parcourir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parcourir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#graines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Graines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magasin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magasin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#se-déplacer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Se déplacer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ligne-de-commande">Ligne de commande<a class="headerlink" href="#ligne-de-commande" title="Permanent link">&para;</a></h1>
+<p><code>rele</code> est la CLI de développement et d'opérateur. Il exécute le même nœud que les applications, sans fenêtre : utile sur un serveur, pour une station sans tête, pour un relais et pour déterminer pourquoi quelque chose ne se connecte pas.</p>
+<p>Le binaire <code>rele</code> est publié sur la page de téléchargement du projet (<a href="https://rele-project.github.io">https://rele-project.github.io</a>, « Télécharger ») sous le nom de <code>rele-cli-…-&lt;platform&gt;</code> pour macOS (Apple et Intel), Linux (amd64 et arm64) et Windows. Il est construit avec la prise en charge d'Opus et d'un microphone, il peut donc diffuser à partir d'un micro ainsi que lire de la musique. Les opérateurs qui disposent de la source du projet le construisent avec <code>make build-audio</code> (Opus et microphone) ou <code>make build</code> (silencieux, PCM uniquement) ; un relais ou une station uniquement musicale n'a besoin que du deuxième type, mais la lecture de musique a besoin d'Opus.</p>
+<h2 id="commandes">Commandes<a class="headerlink" href="#commandes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Ce qu'il fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rele keygen</code></td>
+<td>Créez un fichier de clé de station.</td>
+</tr>
+<tr>
+<td><code>rele broadcast</code></td>
+<td>Capturez de l'audio ou lisez un dossier et publiez-le.</td>
+</tr>
+<tr>
+<td><code>rele relay</code></td>
+<td>Exécutez un relais ou un dispositif d'assistance fermé.</td>
+</tr>
+<tr>
+<td><code>rele listen</code></td>
+<td>Abonnez-vous à une station et écoutez-la.</td>
+</tr>
+<tr>
+<td><code>rele browse</code></td>
+<td>Répertoriez les stations connues du réseau.</td>
+</tr>
+<tr>
+<td><code>rele seed</code></td>
+<td>Afficher, ajouter ou signer les premiers pairs qu'un nœud compose.</td>
+</tr>
+<tr>
+<td><code>rele channel</code></td>
+<td>Afficher, retirer, retirer ou desservir la chaîne d'une station (un outil de test).</td>
+</tr>
+<tr>
+<td><code>rele chat</code></td>
+<td>SMS 1:1, groupes et appels sur la clé de contact.</td>
+</tr>
+<tr>
+<td><code>rele contact link</code></td>
+<td>Imprimez le lien de contact de cet appareil.</td>
+</tr>
+<tr>
+<td><code>rele store</code></td>
+<td>Inspectez ou effacez le magasin chiffré.</td>
+</tr>
+<tr>
+<td><code>rele update</code></td>
+<td>Créez et vérifiez les avis de publication.</td>
+</tr>
+<tr>
+<td><code>rele move</code></td>
+<td>Recevez ou envoyez une identité complète sur un lien local.</td>
+</tr>
+</tbody>
+</table>
+<p><code>rele &lt;command&gt; -h</code> imprime les indicateurs de cette commande. Le texte du drapeau est la référence ; elle est conservée plus longtemps que cette page.</p>
+<h2 id="la-seule-clé">La seule clé<a class="headerlink" href="#la-seule-clé" title="Permanent link">&para;</a></h2>
+<p>Chaque session s'exécute sur exactement une clé, et cette clé est la session :</p>
+<ul>
+<li><strong>broadcast</strong> charge <code>-node-key</code> (<code>station.key</code> par défaut) et le crée s'il n'y en a pas. Ce fichier est la station.</li>
+<li><strong>écouter</strong> s'exécute sur une nouvelle clé à chaque démarrage et n'écrit rien. Nommez une clé uniquement pour un relais de départ dont l'adresse doit survivre aux redémarrages.</li>
+<li><strong>chat</strong> utilise <code>-contact-key</code>, jamais la clé du poste.</li>
+<li><strong>relais</strong> signe avec la clé de session. Sans <code>-node-key</code>, il ne contient rien qui survive au processus.</li>
+</ul>
+<h2 id="drapeaux-communs">Drapeaux communs<a class="headerlink" href="#drapeaux-communs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Drapeau</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-node-key</code></td>
+<td>Le fichier clé sur lequel cette session s'exécute.</td>
+</tr>
+<tr>
+<td><code>-port</code></td>
+<td>Port UDP pour QUIC ; 0 en choisit un.</td>
+</tr>
+<tr>
+<td><code>-peer</code></td>
+<td>Bootstrap multi-adresses, séparées par des virgules.</td>
+</tr>
+<tr>
+<td><code>-seed</code></td>
+<td>Source de graines supplémentaire : <code>dns:&lt;domain&gt;</code>, <code>file:&lt;path&gt;</code> ou une liste <code>rlseed1…</code>.</td>
+</tr>
+<tr>
+<td><code>-no-seed</code></td>
+<td>Ignorez chaque liste de graines ; utilisez <code>-peer</code> et la découverte uniquement.</td>
+</tr>
+<tr>
+<td><code>-lan</code></td>
+<td>mDNS sur le réseau local ; activé par défaut.</td>
+</tr>
+<tr>
+<td><code>-relay</code></td>
+<td>Relais : en diffusion cachée, les assistants à l'entrée ; avec <code>-direct</code>, serveurs sur lesquels réserver.</td>
+</tr>
+<tr>
+<td><code>-direct</code></td>
+<td><strong>Non masqué.</strong> Les auditeurs peuvent connaître l'adresse IP de cette machine.</td>
+</tr>
+<tr>
+<td><code>-relay-service</code></td>
+<td>Relais pour les autres et affirmation que cet hôte est joignable.</td>
+</tr>
+<tr>
+<td><code>-relay-capacity</code></td>
+<td>Combien offre ce relais : 1 à 256, soit jusqu'à 32 768 places.</td>
+</tr>
+<tr>
+<td><code>-carry-stations</code></td>
+<td>Relais : accepter et transférer l'audio de la station, publier les entrées du catalogue.</td>
+</tr>
+<tr>
+<td><code>-closed</code></td>
+<td>Relais : fonctionne comme un dispositif d'assistance fermé, pour les détenteurs de liens uniquement.</td>
+</tr>
+<tr>
+<td><code>-codec</code></td>
+<td><code>opus</code> (nécessite la balise de construction <code>opus</code>) ou <code>pcm</code>.</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Journalisation détaillée.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="exemples">Exemples<a class="headerlink" href="#exemples" title="Permanent link">&para;</a></h2>
+<h3 id="une-diffusion-cachée-via-votre-propre-assistant">Une diffusion cachée via votre propre assistant<a class="headerlink" href="#une-diffusion-cachée-via-votre-propre-assistant" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>broadcast<span class="w"> </span>-node-key<span class="w"> </span>jazz/station.key<span class="w"> </span>-source<span class="w"> </span>mic<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-via<span class="w"> </span><span class="s2">"</span><span class="nv">$OWN_HELPER</span><span class="s2">"</span><span class="w"> </span>-relay<span class="w"> </span><span class="s2">"</span><span class="nv">$OPEN_HELPER</span><span class="s2">"</span>
+</code></pre></div>
+<p>L'émission passe d'abord par votre propre assistant, ce qui n'est pas signalé à la station, puis par l'assistant ouvert qui le publie. Les deux routes sont des adresses <code>/p2p/&lt;id&gt;</code> littérales. Le shape doit être activé (il l'est par défaut dans Prudent ; la jambe simple nécessite <code>-unshaped</code>, ce qui est refusé pour une émission à deux sauts).</p>
+<h3 id="une-diffusion-cachée-via-les-assistants-intégrés">Une diffusion cachée via les assistants intégrés<a class="headerlink" href="#une-diffusion-cachée-via-les-assistants-intégrés" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>broadcast<span class="w"> </span>-node-key<span class="w"> </span>jazz/station.key<span class="w"> </span>-music-dir<span class="w"> </span>~/Music/Jazz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-builtin-relays<span class="w"> </span>-loop
+</code></pre></div>
+<p>Les opérateurs de ces assistants voient l'adresse et la station de cette machine. Voir <a href="../using/on-air.html">En cours sur air</a>.</p>
+<h3 id="écouter">Écouter<a class="headerlink" href="#écouter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>listen<span class="w"> </span>-station<span class="w"> </span>&lt;station<span class="w"> </span>id<span class="w"> </span>or<span class="w"> </span>code&gt;<span class="w"> </span>-route<span class="w"> </span>&lt;helper<span class="w"> </span>multiaddr&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-sink<span class="w"> </span>speaker<span class="w"> </span>-jitter<span class="w"> </span>3s
+</code></pre></div>
+<p><code>-jitter</code> est le délai de diffusion : un lien plus important survit à un lien moins bon, au détriment de la latence. <code>-sink null</code> supprime l'audio ; <code>-sink wav:out.wav</code> l'écrit.</p>
+<h3 id="relais">Relais<a class="headerlink" href="#relais" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>relay<span class="w"> </span>-relay-service<span class="w"> </span>-port<span class="w"> </span><span class="m">4001</span><span class="w"> </span>-relay-peers<span class="w"> </span>&lt;seed&gt;<span class="w"> </span>-relay-capacity<span class="w"> </span><span class="m">128</span>
+</code></pre></div>
+<p>Voir <a href="../helpers/relay.html">Exécuter un relay</a>.</p>
+<h3 id="chat">Chat<a class="headerlink" href="#chat" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>chat<span class="w"> </span>-contact-key<span class="w"> </span>contact.key<span class="w"> </span>-words-file<span class="w"> </span>words.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-relay<span class="w"> </span>&lt;relay<span class="w"> </span>multiaddr&gt;<span class="w"> </span>-chat-cmd<span class="w"> </span>-<span class="w"> </span>-chat-print
+</code></pre></div>
+<p><code>-chat-cmd</code> lit les commandes de ligne : <code>add</code>, <code>accept</code>, <code>send</code>, <code>call</code>, <code>group …</code>, <code>file …</code>, <code>location …</code>, <code>event …</code>, <code>voice …</code>. <code>-chat-print</code> imprime les lignes <code>CHAT</code>, <code>CALL</code> et <code>DIAL</code>.</p>
+<h3 id="canal-de-la-station">Canal de la station<a class="headerlink" href="#canal-de-la-station" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>channel<span class="w"> </span>post<span class="w">     </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key<span class="w"> </span>-text<span class="w"> </span><span class="s2">"Hello"</span>
+rele<span class="w"> </span>channel<span class="w"> </span>withdraw<span class="w"> </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key<span class="w"> </span>-post<span class="w"> </span>&lt;id&gt;
+rele<span class="w"> </span>channel<span class="w"> </span>pull<span class="w">     </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-station<span class="w"> </span>&lt;id&gt;<span class="w"> </span>-peer<span class="w"> </span>&lt;addr&gt;<span class="w"> </span>-out<span class="w"> </span>./out
+rele<span class="w"> </span>channel<span class="w"> </span>serve<span class="w">    </span>-dir<span class="w"> </span>D<span class="w"> </span>-words-file<span class="w"> </span>F<span class="w"> </span>-node-key<span class="w"> </span>station.key
+</code></pre></div>
+<p>Ceci est un outil de test. Voir <a href="../using/channel.html">Chaînes de station et émissions de rattrapage</a> pour savoir ce que fait la même fonctionnalité dans les applications.</p>
+<h3 id="parcourir">Parcourir<a class="headerlink" href="#parcourir" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>browse<span class="w"> </span>-look<span class="w"> </span>&lt;helper<span class="w"> </span>multiaddr&gt;
+</code></pre></div>
+<p>Imprime une ligne <code>LOOK</code> par station, puis <code>LOOK done rows=&lt;n&gt;</code>.</p>
+<h3 id="graines">Graines<a class="headerlink" href="#graines" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>seed<span class="w"> </span>list
+rele<span class="w"> </span>seed<span class="w"> </span>add<span class="w"> </span>file:assistants.txt
+rele<span class="w"> </span>seed<span class="w"> </span>keygen<span class="w"> </span>-key<span class="w"> </span>seed-signing.key
+rele<span class="w"> </span>seed<span class="w"> </span>sign<span class="w"> </span>-key<span class="w"> </span>seed-signing.key<span class="w"> </span>&lt;multiaddr&gt;...
+</code></pre></div>
+<p>Une liste de semences est signée, il n'est donc pas nécessaire de faire confiance à son porteur. L'ajout d'une liste fait confiance à la clé qui l'a signée et imprime cette clé.</p>
+<h3 id="magasin">Magasin<a class="headerlink" href="#magasin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>store<span class="w"> </span>ls<span class="w">  </span>-dir<span class="w"> </span>&lt;data<span class="w"> </span>dir&gt;<span class="w"> </span>-words-file<span class="w"> </span>words.txt
+rele<span class="w"> </span>store<span class="w"> </span>cat<span class="w"> </span>-dir<span class="w"> </span>&lt;data<span class="w"> </span>dir&gt;<span class="w"> </span>-words-file<span class="w"> </span>words.txt<span class="w"> </span>&lt;name&gt;
+rele<span class="w"> </span>store<span class="w"> </span>wipe<span class="w"> </span>-dir<span class="w"> </span>&lt;data<span class="w"> </span>dir&gt;
+</code></pre></div>
+<p><code>wipe</code> prend tout, y compris la clé de la station, et ne peut être annulé. Le fichier de mots utilisé par la CLI est destiné aux harnais et ne constitue pas une protection.</p>
+<h3 id="se-déplacer">Se déplacer<a class="headerlink" href="#se-déplacer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>rele<span class="w"> </span>move<span class="w"> </span>receive<span class="w"> </span>-dir<span class="w"> </span>&lt;new<span class="w"> </span>dir&gt;
+rele<span class="w"> </span>move<span class="w"> </span>send<span class="w">    </span>-dir<span class="w"> </span>&lt;old<span class="w"> </span>dir&gt;<span class="w"> </span>-code<span class="w"> </span>&lt;code&gt;
+</code></pre></div>
+<p>Voir <a href="../using/moving.html">Déplacement vers un nouveau téléphone</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">La CLI est un outil de développement</p>
+</div>
+<p>Il n'y a pas de menus ni de confirmations. Un chemin mal saisi peut créer une nouvelle station et <code>-direct</code> donne l'adresse de la machine. Lisez le <code>-h</code> de la commande avant de l'exécuter sur tout ce qui compte.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../helpers/headless-station.html" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Une station musicale sans écran">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Une station musicale sans écran
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="troubleshooting.html" class="md-footer__link md-footer__link--next" aria-label="Suivant: Dépannage">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Dépannage
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Rele
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://rele-project.github.io" target="_blank" rel="noopener" title="rele-project.github.io" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
