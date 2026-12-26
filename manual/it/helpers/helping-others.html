@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quando-udp-è-bloccato-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando UDP è bloccato: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quando-udp-è-bloccato-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando UDP è bloccato: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1539,13 @@
 <li><strong>Trasmetti trasmissioni</strong>: accetta fino a quattro stazioni in onda tramite questo dispositivo. Utile solo se il dispositivo è raggiungibile dall'esterno.</li>
 </ul>
 <p>Ognuno ha un "?" nell'app che dice cosa fa, quanto costa e cosa vedono gli altri.</p>
+<h2 id="quando-udp-è-bloccato-tcp-fallback">Quando UDP è bloccato: TCP fallback<a class="headerlink" href="#quando-udp-è-bloccato-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Alcune reti impediscono o rallentano il traffico UDP. Rele può allora trasportare la sessione su TCP, sulla porta 443 quando è libera, dentro una connessione TLS (la rotta <code>/tls/ws</code>). L'app prova prima UDP. Se UDP non risponde in circa tre secondi, prova TCP.</p>
+<p>L'interruttore è <strong>TCP fallback</strong> in <strong>Impostazioni → Aiutanti e connessione</strong>. È attivo in Rilassato ed Equilibrato, e spento in Attento. Attivo, Rele apre una porta TCP in ascolto e usa TCP quando UDP non riesce. Spento, Rele usa solo UDP. La modifica vale al prossimo avvio della sessione.</p>
+<ul>
+<li><strong>Costo e visibilità</strong>: mentre è attivo, il dispositivo apre una porta TCP sulla rete. Un operatore di rete può vedere quella connessione e la sua porta. La connessione è cifrata, ma il tipo di traffico è più facile da vedere rispetto a UDP. Come ogni connessione diretta, può mostrare il tuo indirizzo all'altra parte.</li>
+<li><strong>Non per le trasmissioni nascoste con forma</strong>: una trasmissione nascosta a forma di chiamata usa solo la sua gamba con forma. La gamba nascosta semplice e le altre sessioni possono usare TCP.</li>
+</ul>
 
 
 

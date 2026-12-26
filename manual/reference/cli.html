@@ -1792,6 +1792,18 @@ it is kept longer than this page.</p>
 <td><code>-v</code></td>
 <td>Verbose logging.</td>
 </tr>
+<tr>
+<td><code>-tcp-port</code></td>
+<td>TCP port for the fallback: unset prefers 443, <code>0</code> picks a free port.</td>
+</tr>
+<tr>
+<td><code>-no-tcp</code></td>
+<td>UDP only: do not listen on or dial TCP.</td>
+</tr>
+<tr>
+<td><code>-ladder-timeout</code></td>
+<td>How long UDP is tried before TCP, default <code>3s</code>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>

@@ -1552,11 +1552,11 @@
 </tr>
 <tr>
 <td>在过滤网络上完全没有音频</td>
-<td>Rele 需要 UDP。丢弃 UDP 的网络无法承载电台。</td>
+<td>Rele 先试 UDP，<strong>TCP fallback</strong> 开启时再试 TCP。请检查 <strong>设置 → 帮手和连接</strong> 中的开关已开启，并确认 443 端口开放。成形的隐藏广播不使用 TCP。</td>
 </tr>
 <tr>
 <td>在 Wi-Fi 上能播放，在移动数据上不能</td>
-<td>收听着允许使用数据，但有些运营商封锁或限速 UDP。</td>
+<td>收听着允许使用数据，但有些运营商封锁或限速 UDP。在 <strong>设置 → 帮手和连接</strong> 中开启 <strong>TCP fallback</strong>，然后再试。</td>
 </tr>
 </tbody>
 </table>

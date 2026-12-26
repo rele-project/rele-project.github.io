@@ -1780,6 +1780,18 @@
 <td><code>-v</code></td>
 <td>詳細なログ記録。</td>
 </tr>
+<tr>
+<td><code>-tcp-port</code></td>
+<td>フォールバックの TCP ポート。未指定なら 443 を優先し、<code>0</code> なら空きポートを選びます。</td>
+</tr>
+<tr>
+<td><code>-no-tcp</code></td>
+<td>UDP のみ: TCP で待ち受けず、TCP で接続しません。</td>
+</tr>
+<tr>
+<td><code>-ladder-timeout</code></td>
+<td>TCP を試す前に UDP を試す時間。既定は <code>3s</code>。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="例">例<a class="headerlink" href="#例" title="Permanent link">&para;</a></h2>

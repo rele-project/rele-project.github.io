@@ -1613,7 +1613,7 @@
 <h2 id="einrichten">Einrichten<a class="headerlink" href="#einrichten" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Wählen Sie einen Host aus, der erreichbar ist.</strong> Ein Relay muss aus dem Internet auf mindestens einer Adressfamilie anwählbar sein. IPv6 ist am besten; ein öffentliches IPv4 funktioniert auch. Ein Telefon hinter einem Träger NAT kann kein Relay sein.</li>
-<li><strong>Öffnen Sie einen UDP-Port.</strong> Das Funkgerät verwendet QUIC über UDP. TCP wird nicht verwendet. Wählen Sie einen Port (die Beispiele verwenden 4001) und öffnen Sie ihn in der Firewall in beide Richtungen.</li>
+<li><strong>Öffnen Sie einen UDP-Port und, wenn möglich, TCP 443.</strong> Das Radio nutzt QUIC über UDP. Der TCP-Rückfall, standardmäßig an, hört auch auf TCP 443 (oder einem freien Port). Wählen Sie einen UDP-Port (die Beispiele nutzen 4001) und öffnen Sie ihn in der Firewall in beide Richtungen. Öffnen Sie auch TCP 443, damit Clients hinter einem UDP-blockierenden Netz auf ihn ausweichen können.</li>
 <li><strong>Holen Sie sich das Hilfspaket.</strong> Laden Sie es von der Download-Seite des Projekts herunter (siehe oben) oder erstellen Sie es aus dem Quellcode mit <code>make relay-kit</code>. Entpacken Sie es auf dem Host und lesen Sie den Inhalt README darin.</li>
 <li><strong>Starten Sie es</strong> mit einer Seed-Liste, damit es Nachbarn finden kann:</li>
 </ol>
@@ -1679,7 +1679,7 @@
 <h2 id="es-bedienen">Es bedienen<a class="headerlink" href="#es-bedienen" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Verwenden Sie systemd, kein Terminal. Die Einheit des Kits startet bei einem Fehler neu und protokolliert dies im Journal.</li>
-<li>Halten Sie UDP in beide Richtungen offen. TCP wird nicht für Funk verwendet.</li>
+<li>Halten Sie UDP in beide Richtungen offen und TCP 443 für den Rückfall.</li>
 <li>Halten Sie die Binärdatei aktuell: Eine Zwei-Hop-Übertragung benötigt einen Helfer, der das aktuelle Datenzellenprotokoll spricht, und ältere Helfer werden als „führt eine ältere Version aus“ gelesen.</li>
 <li>Ein Relais benötigt keinen Libopus, keine Soundkarte oder ein Display.</li>
 </ul>
@@ -1714,7 +1714,7 @@
 <h3 id="was-ein-mesh-netzwerk-von-ihnen-braucht">Was ein Mesh-Netzwerk von Ihnen braucht<a class="headerlink" href="#was-ein-mesh-netzwerk-von-ihnen-braucht" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Behalten Sie den Binärstrom bei. Ein Two-Hop-Broadcast benötigt einen Helfer, der das aktuelle Datenzellenprotokoll spricht, und ältere Helfer werden als „führt eine ältere Version aus“ gelesen.</li>
-<li>Blockieren Sie den Port nicht. TCP wird nicht für Funk verwendet, aber die eigenen Prüfungen des Mesh-Netzwerks benötigen UDP in beide Richtungen.</li>
+<li>Blockieren Sie den Port nicht. UDP wird in beide Richtungen gebraucht, TCP 443 für den Rückfall.</li>
 <li>Ein Relais benötigt keinen Libopus, keine Soundkarte oder ein Display.</li>
 </ul>
 <h2 id="ein-eingebauter-helfer-sein">Ein eingebauter Helfer sein<a class="headerlink" href="#ein-eingebauter-helfer-sein" title="Permanent link">&para;</a></h2>

@@ -1613,7 +1613,7 @@
 <h2 id="impostazione">Impostazione<a class="headerlink" href="#impostazione" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Scegli un host raggiungibile.</strong> Un relè deve essere componibile da Internet su almeno una famiglia di indirizzi. IPv6 è la soluzione migliore; funziona anche un IPv4 pubblico. Un telefono dietro un NAT dell'operatore non può essere un relè.</li>
-<li><strong>Apri una porta UDP.</strong> La radio utilizza QUIC su UDP. Il TCP non viene utilizzato. Scegli una porta (gli esempi usano 4001) e aprila nel firewall in entrambe le direzioni.</li>
+<li><strong>Apri una porta UDP e, se puoi, TCP 443.</strong> La radio usa QUIC su UDP. Il ripiego TCP, attivo per impostazione predefinita, ascolta anche su TCP 443 (o su una porta libera). Scegli una porta UDP (gli esempi usano 4001) e aprila nel firewall in entrambe le direzioni. Apri anche TCP 443 così i client dietro una rete che blocca UDP possono usarlo.</li>
 <li><strong>Ottieni il kit di supporto.</strong> Scaricalo dalla pagina di download del progetto (vedi sopra) o crealo dal sorgente con <code>make relay-kit</code>. Scompattatelo sull'host e leggete il README all'interno.</li>
 <li><strong>Inizia</strong> con un elenco di semi in modo che possa trovare i vicini:</li>
 </ol>
@@ -1679,7 +1679,7 @@
 <h2 id="operandolo">Operandolo<a class="headerlink" href="#operandolo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Usa systemd, non un terminale. L'unità del kit si riavvia in caso di guasto e registra nel giornale.</li>
-<li>Mantieni UDP aperto in entrambe le direzioni. TCP non è utilizzato per la radio.</li>
+<li>Mantieni UDP aperto in entrambe le direzioni e TCP 443 per il ripiego.</li>
 <li>Mantieni aggiornato il binario: una trasmissione a due salti necessita di un aiutante che parli il protocollo cellulare corrente e gli aiutante più vecchi vengono letti come "esegue una versione precedente".</li>
 <li>Un relè non ha bisogno di libopus, di una scheda audio o di un display.</li>
 </ul>
@@ -1714,7 +1714,7 @@
 <h3 id="ciò-di-cui-una-rete-ha-bisogno-da-te">Ciò di cui una rete ha bisogno da te<a class="headerlink" href="#ciò-di-cui-una-rete-ha-bisogno-da-te" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Mantieni il binario attuale. Una trasmissione a due salti necessita di un aiutante che parli il protocollo cellulare corrente e gli aiutante più vecchi vengono letti come "esegue una versione precedente".</li>
-<li>Non bloccare la porta. TCP non viene utilizzato per la radio, ma i controlli della rete mesh necessitano di UDP in entrambe le direzioni.</li>
+<li>Non bloccare la porta. Serve UDP in entrambe le direzioni e TCP 443 per il ripiego.</li>
 <li>Un relè non ha bisogno di libopus, di una scheda audio o di un display.</li>
 </ul>
 <h2 id="essere-un-aiutante-integrato">Essere un aiutante integrato<a class="headerlink" href="#essere-un-aiutante-integrato" title="Permanent link">&para;</a></h2>

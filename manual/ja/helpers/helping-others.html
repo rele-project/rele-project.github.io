@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#udp-がブロックされたとき-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP がブロックされたとき: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#udp-がブロックされたとき-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP がブロックされたとき: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1539,13 @@
 <li><strong>ブロードキャストの送信</strong> — このデバイスを通じて放送中の最大 4 つのラジオ局を受け入れます。外部からデバイスにアクセスできる場合にのみ役立ちます。</li>
 </ul>
 <p>それぞれに「？」が付いています。アプリには、何ができるか、費用はいくらか、他の人にはどう見えるかが記載されています。</p>
+<h2 id="udp-がブロックされたとき-tcp-fallback">UDP がブロックされたとき: TCP fallback<a class="headerlink" href="#udp-がブロックされたとき-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>一部のネットワークは UDP の通信をブロックしたり遅くしたりします。その場合、Rele はセッションを TCP で運べます。443 番ポートが空いていれば 443 を使い、TLS 接続の中を通します（<code>/tls/ws</code> の経路）。アプリは最初に UDP を試します。UDP が約 3 秒応答しなければ、TCP を試します。</p>
+<p>スイッチは <strong>設定 → ヘルパー</strong> にある <strong>TCP fallback</strong> です。リラックスとバランスではオン、注意深いではオフです。オンのとき、Rele は待ち受ける TCP ポートを開き、UDP が失敗したら TCP で接続します。オフのとき、Rele は UDP だけを使います。変更は次のセッション開始から適用されます。</p>
+<ul>
+<li><strong>費用と見え方</strong>: オンの間、デバイスはネットワークに TCP ポートを開きます。ネットワーク運営者はその接続とポートを見られます。接続は暗号化されますが、通信の種類は UDP より見えやすくなります。直接接続と同じく、相手にあなたのアドレスが見えることがあります。</li>
+<li><strong>形を整えた隠し放送には使いません</strong>: 通話のように形を整えた隠し放送は、その整形された経路だけを使います。普通の隠し経路とその他のセッションは TCP を使えます。</li>
+</ul>
 
 
 

@@ -1550,11 +1550,11 @@
 </tr>
 <tr>
 <td>Überhaupt kein Ton, in einem Netzwerk, das filtert</td>
-<td>Rele benötigt UDP. Ein Netzwerk, das UDP auslässt, kann keinen Radiosender übertragen.</td>
+<td>Rele versucht zuerst UDP, dann TCP, wenn <strong>TCP fallback</strong> an ist. Prüfen Sie, ob der Schalter unter <strong>Einstellungen → Helfer und Verbindung</strong> an ist, und ob Port 443 offen ist. Eine geformte versteckte Sendung nutzt kein TCP.</td>
 </tr>
 <tr>
 <td>Es spielt auf Wi-Fi, aber nicht auf Daten</td>
-<td>Daten sind zum Abhören erlaubt, aber einige Netzbetreiber blockieren oder drosseln UDP.</td>
+<td>Daten sind zum Abhören erlaubt, aber einige Netzbetreiber blockieren oder drosseln UDP. Schalten Sie <strong>TCP fallback</strong> unter <strong>Einstellungen → Helfer und Verbindung</strong> ein und versuchen Sie es erneut.</td>
 </tr>
 </tbody>
 </table>

@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#wenn-udp-blockiert-ist-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wenn UDP blockiert ist: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#wenn-udp-blockiert-ist-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wenn UDP blockiert ist: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1539,13 @@
 <li><strong>Sendungen übertragen</strong> – akzeptiert bis zu vier Radiosender, die über dieses Gerät ausgestrahlt werden. Nur sinnvoll, wenn das Gerät von außen erreichbar ist.</li>
 </ul>
 <p>Jedes hat ein „?“ In der App steht, was es tut, was es kostet und was andere Leute sehen.</p>
+<h2 id="wenn-udp-blockiert-ist-tcp-fallback">Wenn UDP blockiert ist: TCP fallback<a class="headerlink" href="#wenn-udp-blockiert-ist-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Manche Netzwerke blockieren oder bremsen UDP-Verkehr. Rele kann die Sitzung dann über TCP tragen, auf Port 443, wenn er frei ist, in einer TLS-Verbindung (die Route <code>/tls/ws</code>). Die App versucht zuerst UDP. Antwortet UDP nicht in etwa drei Sekunden, versucht sie TCP.</p>
+<p>Der Schalter heißt <strong>TCP fallback</strong> unter <strong>Einstellungen → Helfer und Verbindung</strong>. Er ist in „Entspannt“ und „Ausgewogen“ an und in „Vorsichtig“ aus. Ist er an, öffnet Rele einen TCP-Port zum Zuhören und wählt TCP, wenn UDP scheitert. Ist er aus, nutzt Rele nur UDP. Die Änderung gilt ab dem nächsten Start der Sitzung.</p>
+<ul>
+<li><strong>Kosten und Sichtbarkeit</strong>: Solange er an ist, öffnet das Gerät einen TCP-Port im Netzwerk. Ein Netzbetreiber kann diese Verbindung und ihren Port sehen. Die Verbindung ist verschlüsselt, aber die Art des Verkehrs ist leichter zu sehen als bei UDP. Wie jede direkte Verbindung kann sie Ihre Adresse an die andere Seite zeigen.</li>
+<li><strong>Nicht für geformte versteckte Sendungen</strong>: Eine versteckte Sendung, die wie ein Anruf geformt ist, nutzt nur ihren geformten Weg. Der einfache versteckte Weg und andere Sitzungen können TCP nutzen.</li>
+</ul>
 
 
 

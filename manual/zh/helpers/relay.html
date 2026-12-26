@@ -1619,8 +1619,7 @@
 <ol>
 <li><strong>选择一台可连到的主机。</strong>中继必须至少在一个地址族上能从互联网拨通。IPv6 最好；
    公网 IPv4 也可以。运营商 NAT 后面的手机不能作为中继。</li>
-<li><strong>打开一个 UDP 端口。</strong>广播通过 UDP 使用 QUIC。不使用 TCP。选择一个端口（示例用
-   4001），并在防火墙中双向打开。</li>
+<li><strong>打开一个 UDP 端口，能打开的话也打开 TCP 443。</strong>广播通过 UDP 使用 QUIC。默认开启的 TCP 回退也会监听 TCP 443（或一个空闲端口）。选择一个 UDP 端口（示例用 4001），在防火墙中双向打开。也打开 TCP 443，让位于封锁 UDP 的网络后的客户端可以回退到它。</li>
 <li><strong>获取帮手套件。</strong>从项目的下载页面下载（见上），或用 <code>make relay-kit</code> 从源码构建。
    在主机上解压并阅读其中的 README。</li>
 <li><strong>带种子列表启动它</strong>，以便找到邻居：</li>
@@ -1694,7 +1693,7 @@
 <h2 id="运营它">运营它<a class="headerlink" href="#运营它" title="Permanent link">&para;</a></h2>
 <ul>
 <li>使用 systemd，不要用终端。套件的单元会在失败时重启，并记录到 journal。</li>
-<li>双向保持 UDP 开放。广播不使用 TCP。</li>
+<li>双向保持 UDP 开放，并为回退保持 TCP 443 开放。</li>
 <li>保持二进制为最新：两跳广播需要会当前信元协议的帮手，较旧的帮手会被读作“运行旧版本”。</li>
 <li>中继不需要 libopus、声卡或显示器。</li>
 </ul>
@@ -1735,7 +1734,7 @@
 <h3 id="关系网需要你做什么">关系网需要你做什么<a class="headerlink" href="#关系网需要你做什么" title="Permanent link">&para;</a></h3>
 <ul>
 <li>保持二进制为最新。两跳广播需要会当前信元协议的帮手，较旧的帮手会被读作“运行旧版本”。</li>
-<li>不要封锁端口。广播不使用 TCP，但关系网自己的检查需要双向 UDP。</li>
+<li>不要封锁端口。需要双向 UDP，以及用于回退的 TCP 443。</li>
 <li>中继不需要 libopus、声卡或显示器。</li>
 </ul>
 <h2 id="成为内置帮手">成为内置帮手<a class="headerlink" href="#成为内置帮手" title="Permanent link">&para;</a></h2>

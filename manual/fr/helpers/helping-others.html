@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quand-udp-est-bloqué--tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand UDP est bloqué : TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quand-udp-est-bloqué--tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand UDP est bloqué : TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1539,13 @@
 <li><strong>Transporter des diffusions</strong> : acceptez jusqu'à quatre stations diffusées via cet appareil. Utile uniquement lorsque l'appareil est accessible de l'extérieur.</li>
 </ul>
 <p>Chacun a un "?" dans l'application qui indique ce qu'il fait, ce que cela coûte et ce que les autres voient.</p>
+<h2 id="quand-udp-est-bloqué--tcp-fallback">Quand UDP est bloqué : TCP fallback<a class="headerlink" href="#quand-udp-est-bloqué--tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Certains réseaux bloquent ou ralentissent le trafic UDP. Rele peut alors porter la session sur TCP, sur le port 443 lorsqu'il est libre, dans une connexion TLS (la route <code>/tls/ws</code>). L'app essaie d'abord UDP. Si UDP ne répond pas en trois secondes environ, elle essaie TCP.</p>
+<p>Le commutateur est <strong>TCP fallback</strong> sous <strong>Paramètres → Aides et connexion</strong>. Il est activé dans Détendu et Équilibré, et désactivé dans Prudent. Activé, Rele ouvre un port TCP d'écoute et utilise TCP quand UDP échoue. Désactivé, Rele utilise seulement UDP. Le changement s'applique au prochain démarrage de la session.</p>
+<ul>
+<li><strong>Coût et visibilité</strong> : tant qu'il est activé, l'appareil ouvre un port TCP sur le réseau. Un opérateur réseau peut voir cette connexion et son port. La connexion est chiffrée, mais le type de trafic est plus facile à voir qu'avec UDP. Comme toute connexion directe, elle peut montrer votre adresse à l'autre côté.</li>
+<li><strong>Pas pour les émissions cachées avec forme</strong> : une émission cachée façonnée comme un appel n'utilise que son trajet façonné. Le trajet caché simple et les autres sessions peuvent utiliser TCP.</li>
+</ul>
 
 
 

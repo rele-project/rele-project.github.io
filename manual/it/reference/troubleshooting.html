@@ -1550,11 +1550,11 @@
 </tr>
 <tr>
 <td>Nessun audio, su una rete che filtra</td>
-<td>Rele ha bisogno di UDP. Una rete che elimina UDP non può trasportare una stazione.</td>
+<td>Rele prova prima UDP, poi TCP quando <strong>TCP fallback</strong> è attivo. Controlla che l'interruttore sia attivo in <strong>Impostazioni → Aiutanti e connessione</strong> e che la porta 443 sia aperta. Una trasmissione nascosta con forma non usa TCP.</td>
 </tr>
 <tr>
 <td>Funziona su Wi-Fi ma non su dati</td>
-<td>È consentito l'ascolto dei dati, ma alcuni operatori bloccano o limitano l'UDP.</td>
+<td>È consentito l'ascolto dei dati, ma alcuni operatori bloccano o limitano l'UDP. Attiva <strong>TCP fallback</strong> in <strong>Impostazioni → Aiutanti e connessione</strong> e riprova.</td>
 </tr>
 </tbody>
 </table>

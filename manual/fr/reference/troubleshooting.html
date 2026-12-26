@@ -1550,11 +1550,11 @@
 </tr>
 <tr>
 <td>Pas de son du tout, sur un réseau qui filtre</td>
-<td>Rele a besoin d'UDP. Un réseau qui abandonne UDP ne peut pas transporter de station.</td>
+<td>Rele essaie d'abord UDP, puis TCP quand <strong>TCP fallback</strong> est activé. Vérifiez que le commutateur est activé sous <strong>Paramètres → Aides et connexion</strong> et que le port 443 est ouvert. Une émission cachée avec forme n'utilise pas TCP.</td>
 </tr>
 <tr>
 <td>Il lit sur le Wi-Fi mais pas sur les données</td>
-<td>L'écoute des données est autorisée, mais certains opérateurs bloquent ou limitent UDP.</td>
+<td>L'écoute des données est autorisée, mais certains opérateurs bloquent ou limitent UDP. Activez <strong>TCP fallback</strong> sous <strong>Paramètres → Aides et connexion</strong> et réessayez.</td>
 </tr>
 </tbody>
 </table>

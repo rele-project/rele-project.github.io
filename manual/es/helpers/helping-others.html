@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cuando-se-bloquea-udp-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuando se bloquea UDP: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#cuando-se-bloquea-udp-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuando se bloquea UDP: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1557,6 +1579,13 @@ que siempre está encendido, mira <a href="own-helper.html">Tu propia ayuda</a> 
 </ul>
 <p>Cada uno tiene un «?» en la app que dice qué hace, qué cuesta y qué ven otras
 personas.</p>
+<h2 id="cuando-se-bloquea-udp-tcp-fallback">Cuando se bloquea UDP: TCP fallback<a class="headerlink" href="#cuando-se-bloquea-udp-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Algunas redes bloquean o frenan el tráfico UDP. Rele puede entonces llevar la sesión por TCP, en el puerto 443 cuando está libre, dentro de una conexión TLS (la ruta <code>/tls/ws</code>). La app prueba primero UDP. Si UDP no responde en unos tres segundos, prueba TCP.</p>
+<p>El interruptor es <strong>TCP fallback</strong> en <strong>Ajustes → Ayudas y conexión</strong>. Está activado en Relajado y Equilibrado, y desactivado en Cuidadoso. Activado, Rele abre un puerto TCP de escucha y usa TCP cuando falla UDP. Desactivado, Rele usa solo UDP. El cambio se aplica en el siguiente inicio de la sesión.</p>
+<ul>
+<li><strong>Coste y visibilidad</strong>: mientras está activado, el dispositivo abre un puerto TCP en la red. Un operador de red puede ver esa conexión y su puerto. La conexión está cifrada, pero el tipo de tráfico se ve más fácil que con UDP. Como cualquier conexión directa, puede mostrar tu dirección al otro lado.</li>
+<li><strong>No para emisiones ocultas con forma</strong>: una emisión oculta con forma de llamada usa solo su tramo con forma. El tramo oculto simple y las demás sesiones pueden usar TCP.</li>
+</ul>
 
 
 

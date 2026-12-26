@@ -1625,8 +1625,11 @@ Its SHA-256 is published beside the button; check it before you trust it (see
 <li><strong>Pick a host that is reachable.</strong> A relay must be dialable from the
    internet on at least one address family. IPv6 is best; a public IPv4 also
    works. A phone behind a carrier NAT cannot be a relay.</li>
-<li><strong>Open one UDP port.</strong> Radio uses QUIC over UDP. TCP is not used. Pick a
-   port (the examples use 4001) and open it in the firewall both ways.</li>
+<li><strong>Open one UDP port, and TCP 443 if you can.</strong> Radio uses QUIC over UDP.
+   The TCP fallback, on by default, also listens on TCP 443 (or a free port).
+   Pick a UDP port (the examples use 4001) and open it in the firewall both
+   ways. Open TCP 443 too so clients behind a UDP-blocking network can fall
+   back to it.</li>
 <li><strong>Get the helper kit.</strong> Download it from the project's download page (see
    above), or build it from source with <code>make relay-kit</code>. Unpack it on the host
    and read the README inside.</li>
@@ -1708,7 +1711,7 @@ ceiling from the start. Its per-peer circuit allowance is
 <ul>
 <li>Use systemd, not a terminal. The kit's unit restarts on failure and logs to
   the journal.</li>
-<li>Keep UDP open both ways. TCP is not used for radio.</li>
+<li>Keep UDP open both ways, and TCP 443 for the fallback.</li>
 <li>Keep the binary current: a two-hop broadcast needs a helper that speaks the
   current cell protocol, and older helpers are read as "runs an older version".</li>
 <li>A relay does not need libopus, a sound card or a display.</li>
@@ -1759,8 +1762,7 @@ share clients, so a phone's traffic can move when one relay fills or fails.</p>
 <ul>
 <li>Keep the binary current. A two-hop broadcast needs a helper that speaks the
   current cell protocol, and older helpers are read as "runs an older version".</li>
-<li>Do not block the port. TCP is not used for radio, but the mesh's own checks
-  need UDP both ways.</li>
+<li>Do not block the port. UDP is needed both ways, and TCP 443 for the fallback.</li>
 <li>A relay does not need libopus, a sound card or a display.</li>
 </ul>
 <h2 id="being-a-built-in-helper">Being a built-in helper<a class="headerlink" href="#being-a-built-in-helper" title="Permanent link">&para;</a></h2>

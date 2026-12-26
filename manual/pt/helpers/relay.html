@@ -1613,7 +1613,7 @@
 <h2 id="configurando">Configurando<a class="headerlink" href="#configurando" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Escolha um host que seja acessível.</strong> Um repetidor deve ser discável pela Internet em pelo menos uma família de endereços. IPv6 é melhor; um IPv4 público também funciona. Um telefone atrás de um NAT de operadora não pode ser um repetidor.</li>
-<li><strong>Abra uma porta UDP.</strong> O rádio usa QUIC sobre UDP. TCP não é usado. Escolha uma porta (os exemplos usam 4001) e abra-a no firewall nos dois sentidos.</li>
+<li><strong>Abra uma porta UDP e, se puder, TCP 443.</strong> O rádio usa QUIC sobre UDP. A reserva TCP, ligada por padrão, também escuta em TCP 443 (ou numa porta livre). Escolha uma porta UDP (os exemplos usam 4001) e abra-a no firewall nos dois sentidos. Abra também TCP 443 para que clientes atrás de uma rede que bloqueia UDP possam usá-la.</li>
 <li><strong>Obtenha o kit ajudante.</strong> Baixe-o na página de download do projeto (veja acima) ou crie-o a partir do código-fonte com <code>make relay-kit</code>. Descompacte-o no host e leia o README dentro dele.</li>
 <li><strong>Comece</strong> com uma lista inicial para encontrar vizinhos:</li>
 </ol>
@@ -1679,7 +1679,7 @@
 <h2 id="operando-o">Operando-o<a class="headerlink" href="#operando-o" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Use systemd, não um terminal. A unidade do kit reinicia em caso de falha e registra no diário.</li>
-<li>Mantenha o UDP aberto nos dois sentidos. TCP não é usado para rádio.</li>
+<li>Mantenha o UDP aberto nos dois sentidos e o TCP 443 para a reserva.</li>
 <li>Mantenha o binário atual: uma transmissão de dois saltos precisa de um ajudante que fale o protocolo da célula atual, e ajudantes mais antigos são lidos como "executa uma versão mais antiga".</li>
 <li>Um repetidor não precisa de libopus, placa de som ou display.</li>
 </ul>
@@ -1714,7 +1714,7 @@
 <h3 id="o-que-uma-malha-precisa-de-você">O que uma malha precisa de você<a class="headerlink" href="#o-que-uma-malha-precisa-de-você" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Mantenha o binário atual. Uma transmissão de dois saltos precisa de um ajudante que fale o protocolo celular atual, e ajudantes mais antigos são lidos como "executa uma versão mais antiga".</li>
-<li>Não bloqueie a porta. O TCP não é usado para rádio, mas as próprias verificações da malha precisam de UDP nos dois sentidos.</li>
+<li>Não bloqueie a porta. O UDP é necessário nos dois sentidos e o TCP 443 para a reserva.</li>
 <li>Um repetidor não precisa de libopus, placa de som ou display.</li>
 </ul>
 <h2 id="sendo-um-ajudante-integrado">Sendo um ajudante integrado<a class="headerlink" href="#sendo-um-ajudante-integrado" title="Permanent link">&para;</a></h2>

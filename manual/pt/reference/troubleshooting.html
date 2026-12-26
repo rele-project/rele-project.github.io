@@ -1550,11 +1550,11 @@
 </tr>
 <tr>
 <td>Nenhum áudio, em uma rede que filtra</td>
-<td>Rele precisa de UDP. Uma rede que descarta o UDP não pode transportar uma estação.</td>
+<td>O Rele tenta UDP primeiro, depois TCP quando <strong>TCP fallback</strong> está ligado. Verifique se o interruptor está ligado em <strong>Configurações → Ajudantes e conexão</strong> e se a porta 443 está aberta. Uma transmissão oculta moldada não usa TCP.</td>
 </tr>
 <tr>
 <td>Reproduz em Wi-Fi, mas não em dados</td>
-<td>Os dados são permitidos para escuta, mas algumas operadoras bloqueiam ou limitam o UDP.</td>
+<td>Os dados são permitidos para escuta, mas algumas operadoras bloqueiam ou limitam o UDP. Ligue <strong>TCP fallback</strong> em <strong>Configurações → Ajudantes e conexão</strong> e tente de novo.</td>
 </tr>
 </tbody>
 </table>

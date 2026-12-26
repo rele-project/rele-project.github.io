@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#when-udp-is-blocked-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When UDP is blocked: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#when-udp-is-blocked-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When UDP is blocked: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1552,6 +1574,13 @@ device that is always on, see <a href="own-helper.html">Your own helper</a> or
 </ul>
 <p>Each has a "?" in the app that says what it does, what it costs, and what other
 people see.</p>
+<h2 id="when-udp-is-blocked-tcp-fallback">When UDP is blocked: TCP fallback<a class="headerlink" href="#when-udp-is-blocked-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Some networks block or slow UDP traffic. Rele can then carry the session over TCP, on port 443 when it is free, inside a TLS connection (the <code>/tls/ws</code> route). The app tries UDP first. If UDP does not answer in about three seconds, it tries TCP.</p>
+<p>The switch is <strong>TCP fallback</strong> under <strong>Settings → Helpers and connecting</strong>. It is on in Relaxed and Balanced, and off in Careful. On, Rele opens a listening TCP port and dials TCP when UDP fails. Off, Rele uses UDP only. The change applies at the next start of the session.</p>
+<ul>
+<li><strong>Cost and visibility</strong>: while on, the device opens a TCP port on the network. A network operator can see that connection and its port. The connection is encrypted, but the traffic type is easier to see than with UDP. Like any direct connection, it can show your address to the other side.</li>
+<li><strong>Not for shaped hidden shows</strong>: a hidden broadcast shaped like a call uses its shaped leg only. The plain hidden leg and other sessions can use TCP.</li>
+</ul>
 
 
 

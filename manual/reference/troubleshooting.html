@@ -1555,11 +1555,11 @@ connecting</strong>:</p>
 </tr>
 <tr>
 <td>No audio at all, on a network that filters</td>
-<td>Rele needs UDP. A network that drops UDP cannot carry a station.</td>
+<td>Rele tries UDP first, then TCP when <strong>TCP fallback</strong> is on. Check that the switch is on under <strong>Settings → Helpers and connecting</strong> and that port 443 is open. A shaped hidden show does not use TCP.</td>
 </tr>
 <tr>
 <td>It plays on Wi-Fi but not on data</td>
-<td>Data is allowed for listening, but some carriers block or throttle UDP.</td>
+<td>Data is allowed for listening, but some carriers block or throttle UDP. Turn on <strong>TCP fallback</strong> in <strong>Settings → Helpers and connecting</strong> and try again.</td>
 </tr>
 </tbody>
 </table>

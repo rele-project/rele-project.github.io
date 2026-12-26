@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quando-o-udp-é-bloqueado-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando o UDP é bloqueado: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#quando-o-udp-é-bloqueado-tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quando o UDP é bloqueado: TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1517,6 +1539,13 @@
 <li><strong>Transmitir transmissões</strong> — aceite até quatro estações transmitidas por meio deste dispositivo. Útil apenas quando o dispositivo pode ser alcançado de fora.</li>
 </ul>
 <p>Cada um tem um "?" no aplicativo que diz o que faz, quanto custa e o que outras pessoas veem.</p>
+<h2 id="quando-o-udp-é-bloqueado-tcp-fallback">Quando o UDP é bloqueado: TCP fallback<a class="headerlink" href="#quando-o-udp-é-bloqueado-tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>Algumas redes bloqueiam ou atrasam o tráfego UDP. O Rele pode então levar a sessão por TCP, na porta 443 quando está livre, dentro de uma conexão TLS (a rota <code>/tls/ws</code>). O aplicativo tenta UDP primeiro. Se o UDP não responder em cerca de três segundos, ele tenta TCP.</p>
+<p>O interruptor é <strong>TCP fallback</strong> em <strong>Configurações → Ajudantes e conexão</strong>. Fica ligado em Descontraído e Equilibrado, e desligado em Cuidadoso. Ligado, o Rele abre uma porta TCP de escuta e disca TCP quando o UDP falha. Desligado, o Rele usa só UDP. A mudança vale no próximo início da sessão.</p>
+<ul>
+<li><strong>Custo e visibilidade</strong>: enquanto está ligado, o aparelho abre uma porta TCP na rede. Um operador de rede pode ver essa conexão e a porta. A conexão é cifrada, mas o tipo de tráfego é mais fácil de ver do que com UDP. Como qualquer conexão direta, pode mostrar seu endereço para o outro lado.</li>
+<li><strong>Não para transmissões ocultas moldadas</strong>: uma transmissão oculta moldada como chamada usa só o trecho moldado. O trecho oculto simples e as outras sessões podem usar TCP.</li>
+</ul>
 
 
 

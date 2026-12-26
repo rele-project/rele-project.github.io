@@ -1040,6 +1040,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#当-udp-被封锁时tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当 UDP 被封锁时：TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1426,6 +1437,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#当-udp-被封锁时tcp-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        当 UDP 被封锁时：TCP fallback
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1531,6 +1553,13 @@
 <li><strong>承载广播</strong>——通过此设备接受最多四个电台播出。仅在设备能从外部连到时有用。</li>
 </ul>
 <p>每个在应用中都有“?”，说明它做什么、代价是什么，以及别人能看到什么。</p>
+<h2 id="当-udp-被封锁时tcp-fallback">当 UDP 被封锁时：TCP fallback<a class="headerlink" href="#当-udp-被封锁时tcp-fallback" title="Permanent link">&para;</a></h2>
+<p>有些网络封锁或减慢 UDP 流量。此时 Rele 可以通过 TCP 承载会话：端口 443 空闲时使用 443，放在 TLS 连接里（<code>/tls/ws</code> 路由）。应用先试 UDP。如果 UDP 约三秒没有回应，就试 TCP。</p>
+<p>开关是 <strong>TCP fallback</strong>，位置在 <strong>设置 → 帮手和连接</strong>。它在宽松和均衡中开启，在谨慎中关闭。开启时，Rele 打开一个监听的 TCP 端口，并在 UDP 失败时用 TCP 连接。关闭时，Rele 只用 UDP。更改在下一次会话开始时生效。</p>
+<ul>
+<li><strong>代价和可见性</strong>：开启时，设备在网络中打开一个 TCP 端口。网络运营商能看到这个连接和它的端口。连接是加密的，但流量类型比 UDP 更容易看出。和任何直接连接一样，它可能把你地址显示给对方。</li>
+<li><strong>不用于成形的隐藏广播</strong>：像通话那样成形的隐藏广播只用它的成形路径。普通隐藏路径和其他会话可以使用 TCP。</li>
+</ul>
 
 
 

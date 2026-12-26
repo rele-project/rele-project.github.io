@@ -1626,8 +1626,7 @@ de compilación. Su SHA-256 se publica junto al botón; compruébalo antes de fi
    desde internet en al menos una familia de direcciones. IPv6 es lo mejor; una
    IPv4 pública también sirve. Un teléfono detrás de un NAT del operador no puede
    ser repetidor.</li>
-<li><strong>Abre un puerto UDP.</strong> La radio usa QUIC sobre UDP. TCP no se usa. Elige un
-   puerto (los ejemplos usan 4001) y ábrelo en el cortafuegos en los dos sentidos.</li>
+<li><strong>Abre un puerto UDP y, si puedes, TCP 443.</strong> La radio usa QUIC sobre UDP. El respaldo TCP, activado por defecto, también escucha en TCP 443 (o en un puerto libre). Elige un puerto UDP (los ejemplos usan 4001) y ábrelo en el cortafuegos en los dos sentidos. Abre también TCP 443 para que los clientes detrás de una red que bloquea UDP puedan usarlo.</li>
 <li><strong>Consigue el kit de ayuda.</strong> Descárgalo en la página de descargas del proyecto
    (arriba), o compílalo desde el código con <code>make relay-kit</code>. Descomprímelo en el
    host y lee el README de dentro.</li>
@@ -1714,7 +1713,7 @@ llamadas ocultas.</p>
 <ul>
 <li>Usa systemd, no un terminal. La unidad del kit reinicia si falla y escribe en
   el journal.</li>
-<li>Mantén UDP abierto en los dos sentidos. TCP no se usa para la radio.</li>
+<li>Mantén UDP abierto en los dos sentidos y TCP 443 para el respaldo.</li>
 <li>Mantén el binario al día: una emisión de dos saltos necesita una ayuda que hable
   el protocolo de celdas actual, y las ayudas antiguas se leen como «ejecuta una
   versión anterior».</li>
@@ -1771,8 +1770,7 @@ cuando un repetidor se llena o falla.</p>
 <li>Mantén el binario al día. Una emisión de dos saltos necesita una ayuda que hable
   el protocolo de celdas actual, y las ayudas antiguas se leen como «ejecuta una
   versión anterior».</li>
-<li>No bloquees el puerto. TCP no se usa para la radio, pero las comprobaciones de
-  la malla necesitan UDP en los dos sentidos.</li>
+<li>No bloquees el puerto. Se necesita UDP en los dos sentidos y TCP 443 para el respaldo.</li>
 <li>Un repetidor no necesita libopus, tarjeta de sonido ni pantalla.</li>
 </ul>
 <h2 id="ser-una-ayuda-integrada">Ser una ayuda integrada<a class="headerlink" href="#ser-una-ayuda-integrada" title="Permanent link">&para;</a></h2>

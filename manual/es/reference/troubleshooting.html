@@ -1555,11 +1555,11 @@ estación y direcciones de red, así que compártelo con cuidado.</p>
 </tr>
 <tr>
 <td>Ningún audio, en una red que filtra</td>
-<td>Rele necesita UDP. Una red que descarta UDP no puede llevar una estación.</td>
+<td>Rele prueba primero UDP y luego TCP cuando <strong>TCP fallback</strong> está activado. Comprueba que el interruptor está activado en <strong>Ajustes → Ayudas y conexión</strong> y que el puerto 443 está abierto. Una emisión oculta con forma no usa TCP.</td>
 </tr>
 <tr>
 <td>Suena en Wi-Fi pero no con datos</td>
-<td>Los datos están permitidos para escuchar, pero algunos operadores bloquean o limitan UDP.</td>
+<td>Los datos están permitidos para escuchar, pero algunos operadores bloquean o limitan UDP. Activa <strong>TCP fallback</strong> en <strong>Ajustes → Ayudas y conexión</strong> y vuelve a probar.</td>
 </tr>
 </tbody>
 </table>
