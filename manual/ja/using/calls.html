@@ -646,6 +646,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#通話中" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1404,6 +1415,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#通話中" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1477,6 +1499,21 @@
 <p>信頼できるヘルパーが存在しない場合、相手側が隠しコールに応答できない古いビルドを使用している場合、またはネットワークがパスを提供しない場合、隠しコールは鳴る前に拒否されます。アプリは直接にフォールバックするのではなく、理由を指定します。</p>
 <h2 id="グループ通話">グループ通話<a class="headerlink" href="#グループ通話" title="Permanent link">&para;</a></h2>
 <p>グループ通話では、すべての参加者が他のすべての参加者に接続されます。 <strong>その中の全員が全員のアドレスを学習し</strong>、メッシュは電話間で音声を直接伝送します。グループ通話が非表示になることはありません。</p>
+<h2 id="video-in-a-call">Video in a call<a class="headerlink" href="#video-in-a-call" title="Permanent link">&para;</a></h2>
+<p>A call can carry video. Video is one-to-one only. Hidden calls carry video
+through the stream; there is no separate video path. Older builds stay
+audio-only, and video is offered only when both sides support it.</p>
+<ul>
+<li>Tap <strong>Video</strong> to start sending your camera. The other side sees it and can
+turn theirs on.</li>
+<li>Video starts at 480×360, 15 frames per second, about 500 kbps, and steps
+down on a poor link. The app does not step up on its own.</li>
+<li>When the link is poor, video stops and the call continues as audio; the app
+says why.</li>
+<li>Video stops when the app goes to the background; the call continues as audio.</li>
+<li>A call with video holds more of a helper's capacity.</li>
+<li>The desktop has no video in this build.</li>
+</ul>
 <h2 id="通話中">通話中<a class="headerlink" href="#通話中" title="Permanent link">&para;</a></h2>
 <ul>
 <li>音声は 24 kbps、一定、小さなパケットです。無音の通話は、無音の通話と同じように聞こえます。</li>

@@ -646,6 +646,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lors-dun-appel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1404,6 +1415,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#lors-dun-appel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1475,6 +1497,21 @@
 <p>Un appel masqué est refusé avant de sonner lorsqu'il n'y a pas d'assistant de confiance, lorsque l'autre côté utilise une version plus ancienne qui ne peut pas répondre en mode masqué ou lorsque le réseau ne donne aucun chemin. L’application nomme la raison au lieu de revenir au direct.</p>
 <h2 id="appels-de-groupe">Appels de groupe<a class="headerlink" href="#appels-de-groupe" title="Permanent link">&para;</a></h2>
 <p>Un appel de groupe connecte chaque participant à tous les autres participants. <strong>Tout le monde apprend l'adresse de chacun</strong>, et le maillage transporte l'audio directement entre les téléphones. Un appel de groupe n'est jamais masqué.</p>
+<h2 id="video-in-a-call">Video in a call<a class="headerlink" href="#video-in-a-call" title="Permanent link">&para;</a></h2>
+<p>A call can carry video. Video is one-to-one only. Hidden calls carry video
+through the stream; there is no separate video path. Older builds stay
+audio-only, and video is offered only when both sides support it.</p>
+<ul>
+<li>Tap <strong>Video</strong> to start sending your camera. The other side sees it and can
+turn theirs on.</li>
+<li>Video starts at 480×360, 15 frames per second, about 500 kbps, and steps
+down on a poor link. The app does not step up on its own.</li>
+<li>When the link is poor, video stops and the call continues as audio; the app
+says why.</li>
+<li>Video stops when the app goes to the background; the call continues as audio.</li>
+<li>A call with video holds more of a helper's capacity.</li>
+<li>The desktop has no video in this build.</li>
+</ul>
 <h2 id="lors-dun-appel">Lors d'un appel<a class="headerlink" href="#lors-dun-appel" title="Permanent link">&para;</a></h2>
 <ul>
 <li>L'audio est de 24 kbps, constant, en petits paquets : un appel silencieux sonne de la même manière qu'un appel qui ne l'est pas.</li>

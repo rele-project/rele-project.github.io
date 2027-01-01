@@ -646,6 +646,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#通话期间" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1404,6 +1415,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#video-in-a-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video in a call
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#通话期间" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1485,6 +1507,21 @@ iOS CallKit 会把通话记录写在加密存储之外，紧急擦除无法触�
 <h2 id="群组通话">群组通话<a class="headerlink" href="#群组通话" title="Permanent link">&para;</a></h2>
 <p>群组通话把每位参与者与其他所有参与者连接起来。<strong>其中每个人都会得知所有人的地址</strong>，
 网格直接在手机之间承载音频。群组通话从不隐藏。</p>
+<h2 id="video-in-a-call">Video in a call<a class="headerlink" href="#video-in-a-call" title="Permanent link">&para;</a></h2>
+<p>A call can carry video. Video is one-to-one only. Hidden calls carry video
+through the stream; there is no separate video path. Older builds stay
+audio-only, and video is offered only when both sides support it.</p>
+<ul>
+<li>Tap <strong>Video</strong> to start sending your camera. The other side sees it and can
+turn theirs on.</li>
+<li>Video starts at 480×360, 15 frames per second, about 500 kbps, and steps
+down on a poor link. The app does not step up on its own.</li>
+<li>When the link is poor, video stops and the call continues as audio; the app
+says why.</li>
+<li>Video stops when the app goes to the background; the call continues as audio.</li>
+<li>A call with video holds more of a helper's capacity.</li>
+<li>The desktop has no video in this build.</li>
+</ul>
 <h2 id="通话期间">通话期间<a class="headerlink" href="#通话期间" title="Permanent link">&para;</a></h2>
 <ul>
 <li>音频为 24 kbps 恒定码率，使用小数据包——安静的通话听起来与不安静的一样。</li>
